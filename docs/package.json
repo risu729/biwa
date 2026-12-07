@@ -10,7 +10,7 @@
 		"typescript": "6.0.3",
 		"vitepress": "2.0.0-alpha.21",
 		"vitepress-plugin-mermaid": "2.0.17",
-		"vue-tsc": "3.3.14"
+		"vue-tsc": "3.4.0"
 	},
 	"overrides": {
 		"vite": "8.4.0"
