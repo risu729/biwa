@@ -190,45 +190,45 @@ url_api = "https://api.github.com/repos/suzuki-shunsuke/ghalint/releases/assets/
 provenance = "cosign"
 
 [[tools."github:xd009642/tarpaulin"]]
-version = "0.37.6"
+version = "0.38.1"
 backend = "github:xd009642/tarpaulin"
-specifiers = ["0.37.6"]
+specifiers = ["0.38.1"]
 
 [tools."github:xd009642/tarpaulin"."platforms.linux-arm64"]
-checksum = "sha256:0464053fc397f161527a764c624d45a0811a22fbc051b594ae95321ea7f3cb49"
+checksum = "sha256:3e83380a5f3a4060b48fb5f600070fb1a7b3c847ffab599dbe930bc21562fe5a"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713142113"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845551467"
 
 [tools."github:xd009642/tarpaulin"."platforms.linux-arm64-musl"]
-checksum = "sha256:85ebeeb32cbd0c9dfeda7acf2014a4de1948341587c02dae0572103df738eb2a"
+checksum = "sha256:b635f1392034a82694bc41290196ba97abf25c8c1491a4b739c3d44150b216c5"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713143024"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845552904"
 
 [tools."github:xd009642/tarpaulin"."platforms.linux-x64"]
-checksum = "sha256:8bf3b2e9ce5109fa4c7fec6c567f98572e1414397a0abfec75e0c557aa342ed6"
+checksum = "sha256:8a9e110c473b953e881835aa56046ea5aef560874de7744042b435b69c26e27a"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713145336"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845554172"
 
 [tools."github:xd009642/tarpaulin"."platforms.linux-x64-musl"]
-checksum = "sha256:952ee5dc4ddc04a94a877263e4b44524cf5ec1cd93a0d4a5f74bfa24db0679b2"
+checksum = "sha256:ffaa9962907e420269960e40a58a175cbfd83624051af48cc6b9c7a5ba537d1b"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713138747"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845549420"
 
 [tools."github:xd009642/tarpaulin"."platforms.macos-arm64"]
-checksum = "sha256:5eef7e9c92bab4483272273b54433809cba17116ecb83fc264b2807845662c62"
+checksum = "sha256:9d9a91ee39a0634fe0640490d90547110c8bc29683ea5ce2a4c1ffa22ab85aa2"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713144680"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845557420"
 
 [tools."github:xd009642/tarpaulin"."platforms.macos-x64"]
-checksum = "sha256:36113a28a97af201da176f0b683b44d242140f9211454e89e6020c14b99f44ad"
+checksum = "sha256:cd1330f63224a7b261822612375329642a1b1429fa460f07dc0faae04e3defd6"
 checksum_source = "mise-versions"
-url = "https://github.com/xd009642/tarpaulin/releases/download/0.37.6/cargo-tarpaulin-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/713147158"
+url = "https://github.com/xd009642/tarpaulin/releases/download/0.38.1/cargo-tarpaulin-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/xd009642/tarpaulin/releases/assets/845556624"
 
 [[tools.hk]]
 version = "2.15.0"
