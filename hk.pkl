@@ -13,6 +13,10 @@ local picked =
     "yaml"
     "typos"
     "hygiene"
+    "rumdl"
+    "mise"
+    "hk-validate"
+    "pkl-format"
   })
 
 steps = (picked) {
@@ -22,17 +26,31 @@ steps = (picked) {
         // release-plz generates CHANGELOG.md without a trailing newline.
         exclude = List("CHANGELOG.md")
       }
-      ["check-shebang-scripts-are-executable"] = ((picked["hygiene"] as Group).steps["check-shebang-scripts-are-executable"]) {
+      ["check-shebang-scripts-are-executable"] = (
+        (picked["hygiene"] as Group).steps["check-shebang-scripts-are-executable"]
+      ) {
         // Rust inner attributes (#![...]) are misidentified as shebangs.
         exclude = List("**/*.rs")
       }
     }
   }
   ["oxfmt"] = (picked["oxfmt"]) {
+    // Keep pick()'s excludes for the TOML, YAML and Markdown formatters picked above.
     // Duplicate .oxfmtrc.json ignorePatterns so hk skips this step when only
     // ignored paths change; oxfmt ignore alone still runs the step and exits 0.
     // mise verifies generated dependency sidecars by their exact byte digest.
-    exclude = List("CHANGELOG.md", "docs/src/cli/**", "schema/**", "**/*.toml", ".mise/locks/**")
+    exclude =
+      ((picked["oxfmt"] as Step).exclude as List<String>)
+        + List("CHANGELOG.md", "docs/src/cli/**", "schema/**", ".mise/locks/**")
+  }
+  ["tombi"] = (picked["tombi"] as Group) {
+    steps = ((picked["tombi"] as Group).steps) {
+      ["tombi-format"] = ((picked["tombi"] as Group).steps["tombi-format"]) {
+        // mise-fmt formats mise.toml and always indents with two spaces, which
+        // tombi.toml's tab indent would undo.
+        exclude = List("mise.toml")
+      }
+    }
   }
   ["yaml"] = (picked["yaml"] as Group) {
     steps = ((picked["yaml"] as Group).steps) {
@@ -41,6 +59,17 @@ steps = (picked) {
       }
       ["yamlfmt"] = ((picked["yaml"] as Group).steps["yamlfmt"]) {
         exclude = List("**/aube-lock.yaml")
+      }
+    }
+  }
+  ["rumdl"] = (picked["rumdl"] as Group) {
+    steps = ((picked["rumdl"] as Group).steps) {
+      // Duplicate rumdl.toml's exclude so hk skips the steps for generated files.
+      ["rumdl"] = ((picked["rumdl"] as Group).steps["rumdl"]) {
+        exclude = List("CHANGELOG.md", "docs/src/cli/**")
+      }
+      ["rumdl-format"] = ((picked["rumdl"] as Group).steps["rumdl-format"]) {
+        exclude = List("CHANGELOG.md", "docs/src/cli/**")
       }
     }
   }

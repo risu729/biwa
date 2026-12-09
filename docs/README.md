@@ -46,6 +46,7 @@ The layout and update rules on this page and in the ADR and research indexes are
 conventions an agent proposed, modeled on the reference repositories below; the
 owner has not confirmed them beyond asking for this structure.
 
-This layout follows [risu729/pateat `docs/`](https://github.com/risu729/pateat/tree/main/docs)
-and [Kogane ADR 0041](https://github.com/risu729/kogane/blob/main/docs/adr/0041-documentation-scope.md),
+This layout follows
+[risu729/pateat `docs/`](https://github.com/risu729/pateat/tree/main/docs) and
+[Kogane ADR 0041](https://github.com/risu729/kogane/blob/main/docs/adr/0041-documentation-scope.md),
 with fewer document classes because biwa is smaller.
