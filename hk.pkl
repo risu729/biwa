@@ -52,6 +52,10 @@ steps = (picked) {
       }
     }
   }
+  ["hk-validate"] = (picked["hk-validate"]) {
+    // `hk validate` also loads the docs subproject's config.
+    glob = ((picked["hk-validate"] as Step).glob as List<String>) + List("docs/hk.pkl")
+  }
   ["yaml"] = (picked["yaml"] as Group) {
     steps = ((picked["yaml"] as Group).steps) {
       ["yamllint"] = ((picked["yaml"] as Group).steps["yamllint"]) {

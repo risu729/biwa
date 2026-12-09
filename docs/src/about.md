@@ -55,7 +55,7 @@ latency and restrictions.
 
 ### Raw SSH
 
-_The traditional approach: `ssh z5555555@cse.unsw.edu.au`_
+The traditional approach: `ssh z5555555@cse.unsw.edu.au`.
 
 - **Manual Sync**: You must manually copy files back and forth (`scp`/`rsync`).
 - **Context Switching**: Constant switching between local editor and remote terminal

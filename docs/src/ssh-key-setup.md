@@ -3,7 +3,7 @@ title: SSH Key Setup
 order: 4
 ---
 
-## Setting up SSH Key Authentication
+# Setting up SSH Key Authentication
 
 SSH key authentication is the recommended way to connect to CSE servers. It's more
 secure and convenient than password authentication.
@@ -11,7 +11,7 @@ secure and convenient than password authentication.
 For the official CSE documentation, see:
 [SSH Keys — CSE FAQ](https://taggi.cse.unsw.edu.au/FAQ/SSH_Keys/)
 
-### Automated Setup
+## Automated Setup
 
 `biwa setup-ssh` performs the whole migration from password authentication for you:
 
@@ -99,11 +99,11 @@ in `C:\Users\...\.ssh`.
 If you prefer to control key setup yourself, the manual steps below remain fully
 supported.
 
-### Generate an SSH Key
+## Generate an SSH Key
 
 You can generate a key either **on your local machine** or **on the CSE server**.
 
-#### Option A: Generate Locally (Recommended)
+### Option A: Generate Locally (Recommended)
 
 ```bash
 ssh-keygen -t ed25519 -C "your_zid@unsw.edu.au"
@@ -112,7 +112,7 @@ ssh-keygen -t ed25519 -C "your_zid@unsw.edu.au"
 Press Enter to accept the default file location (`~/.ssh/id_ed25519`). Set a secure
 passphrase when prompted.
 
-#### Option B: Generate on CSE Server
+### Option B: Generate on CSE Server
 
 Connect to a CSE login server and run:
 
@@ -128,7 +128,7 @@ Ed25519 keys are smaller and more secure. The CSE FAQ recommends RSA, and both w
 biwa checks for Ed25519 first, then RSA.
 :::
 
-### Install Your Public Key on CSE
+## Install Your Public Key on CSE
 
 CSE doesn't support `ssh-copy-id`. Either run `biwa setup-ssh` as shown above, or add
 your public key manually:
@@ -145,7 +145,7 @@ ensure:
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-### Verify
+## Verify
 
 ```bash
 ssh z5555555@cse.unsw.edu.au echo "Success!"
@@ -155,7 +155,7 @@ If this prints "Success!" without asking for a password, key auth is working.
 `biwa setup-ssh --check` performs the same verification through biwa's own
 configuration.
 
-### How biwa Resolves Authentication
+## How biwa Resolves Authentication
 
 Public-key authentication is the default. No Biwa authentication setting is required.
 For automatic discovery, Biwa tries concrete credentials in this order:
@@ -181,7 +181,7 @@ omit authentication settings. Biwa discovers it automatically and never falls ba
 password prompt.
 :::
 
-### OpenSSH aliases and per-host agent selection
+## OpenSSH aliases and per-host agent selection
 
 Biwa supports `Host`, `HostName`, `User`, `Port`, and `IdentityFile` from
 `~/.ssh/config`. This lets OpenSSH and Biwa share the destination and key hint:
@@ -206,7 +206,7 @@ and can be stored in dotfiles if that suits your setup.
 `IdentitiesOnly` and `IdentityAgent` are not supported yet. Biwa uses `SSH_AUTH_SOCK`,
 and after configured matches it may try up to 10 unrelated agent identities.
 
-### Explicit private key
+## Explicit private key
 
 To use a non-default key path:
 
@@ -220,7 +220,7 @@ If `key_path` and OpenSSH `IdentityFile` are both present, they must select the 
 public-key bytes and `IdentityFile` must contain exactly one entry. Different or
 ambiguous selections are configuration errors.
 
-### Password authentication
+## Password authentication
 
 Password authentication is opt-in and never follows a failed public key automatically:
 
@@ -241,7 +241,7 @@ BIWA_SSH_AUTH=password BIWA_SSH_PASSWORD='...' biwa run --skip-sync true
 files. Environment variables can be visible to other processes on some platforms, so use
 your CI secret facility and keep logs redacted.
 
-### Host key verification
+## Host key verification
 
 Biwa defaults to strict host-key verification. Running the OpenSSH verification command
 above normally records the server in `~/.ssh/known_hosts`. An unknown, changed, or
@@ -257,7 +257,7 @@ host_key_checking = "accept-new"
 
 `insecure` disables verification and is intended only for isolated tests.
 
-### Windows Users
+## Windows Users
 
 ::: warning WSL2 Recommended
 If you're on Windows, we recommend using
@@ -265,9 +265,9 @@ If you're on Windows, we recommend using
 agent forwarding work seamlessly in WSL2.
 :::
 
-### Troubleshooting
+## Troubleshooting
 
-#### Permission Denied
+### Permission Denied
 
 Make sure your key file permissions are correct:
 
@@ -277,7 +277,7 @@ chmod 600 ~/.ssh/id_ed25519
 chmod 644 ~/.ssh/id_ed25519.pub
 ```
 
-#### Agent Not Working
+### Agent Not Working
 
 Ensure your SSH agent is running and has your key loaded:
 
@@ -290,7 +290,7 @@ Check that `SSH_AUTH_SOCK` points to the intended agent. For Bitwarden, enable i
 agent integration and configure your shell to use the socket it provides. If many
 identities are available, put the matching public key in `IdentityFile` as shown above.
 
-#### OpenSSH config parsing fails
+### OpenSSH config parsing fails
 
 Biwa supports only the subset listed above. `Include` and `Match` are not fully
 evaluated, and proxy/authentication directives are not executed. As an escape hatch,
@@ -303,7 +303,7 @@ user = "z5555555"
 use_ssh_config = false
 ```
 
-### Further Reading
+## Further Reading
 
 - [SSH Keys — CSE FAQ](https://taggi.cse.unsw.edu.au/FAQ/SSH_Keys/) — Official UNSW CSE
   documentation

@@ -106,7 +106,8 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 
 - Language: Rust for the CLI in `src/` and tests in `tests/`.
 - Tooling: `mise` manages tool versions and task aliases.
-- Docs site: VitePress app in `docs/`, using Bun, TypeScript, oxlint, and oxfmt.
+- Docs site: VitePress app in `docs/`, using Bun, TypeScript, oxlint, oxfmt, and rumdl
+  for Markdown.
 - CI entrypoints: see `tasks.toml` and `.github/workflows/ci.yml`.
 - Rust edition: 2024.
 - Preferred local runner for common workflows: `mise run <task>`.
