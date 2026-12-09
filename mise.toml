@@ -5,7 +5,7 @@ rust = { version = "1.99.1", profile = "default" }
 "aqua:EmbarkStudios/cargo-deny" = "0.21.0"
 "github:xd009642/tarpaulin" = "0.38.1"
 usage = "7.5.0"
-hk = "2.15.0"
+hk = "2.16.0"
 jactionlint = "v2.7.1"
 # used by jactionlint's workflow shell checks
 shellcheck = "0.12.0"
