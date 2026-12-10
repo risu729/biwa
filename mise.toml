@@ -15,6 +15,8 @@ pinact = "5.0.2"
 zizmor = "1.33.1"
 "aqua:owenlamont/ryl" = "0.30.0"
 typos = "1.53.0"
+rumdl = "v0.4.0"
+pkl = "0.33.1"
 release-plz = "0.3.159"
 cargo-dist = "v0.34.0"
 bun = "1.4.5"
@@ -31,12 +33,12 @@ yq = "4.54.3"
 experimental = true
 lockfile = true
 lockfile_platforms = [
-	"linux-arm64",
-	"linux-arm64-musl",
-	"linux-x64",
-	"linux-x64-musl",
-	"macos-arm64",
-	"macos-x64",
+  "linux-arm64",
+  "linux-arm64-musl",
+  "linux-x64",
+  "linux-x64-musl",
+  "macos-arm64",
+  "macos-x64",
 ]
 
 [env]

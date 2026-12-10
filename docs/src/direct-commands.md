@@ -1,7 +1,7 @@
 # Direct Commands
 
-Direct commands let selected command names dispatch through `biwa` without typing `biwa run`.
-For example:
+Direct commands let selected command names dispatch through `biwa` without typing
+`biwa run`. For example:
 
 ```bash
 1511 autotest lab01

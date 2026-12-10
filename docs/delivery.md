@@ -8,7 +8,8 @@ PR that changes them.
 
 - One PR per scope (owner, 2026-11-16 17:07 UTC).
 - PR titles use conventional commits (`type(scope): description`), checked by the
-  `Lint PR title` job; see [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
+  `Lint PR title` job; see
+  [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
 
 ## Merging
 

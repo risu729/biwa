@@ -3,14 +3,17 @@
 Get up and running with biwa in minutes.
 
 ::: warning Windows Not Supported
-biwa does not run natively on Windows. Please use [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for Linux). All features work seamlessly inside WSL2.
+biwa does not run natively on Windows. Please use
+[WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for
+Linux). All features work seamlessly inside WSL2.
 :::
 
 ## Installation
 
 ### Via mise (Recommended)
 
-First, install [mise](https://mise.jdx.dev/getting-started.html) if you haven't already. Then:
+First, install [mise](https://mise.jdx.dev/getting-started.html) if you haven't already.
+Then:
 
 ```bash
 # Install biwa
@@ -30,7 +33,8 @@ cargo install biwa
 
 ### From Release Assets (Binary)
 
-Download the latest release for your platform from the [Releases page](https://github.com/risu729/biwa/releases).
+Download the latest release for your platform from the
+[Releases page](https://github.com/risu729/biwa/releases).
 
 ### From Source
 
@@ -83,7 +87,9 @@ host = "cse"
 ```
 
 ::: tip SSH Key Authentication
-SSH key authentication is recommended over password authentication. Run `biwa setup-ssh` to migrate from a password in one step, or see the [SSH Key Setup](/ssh-key-setup) guide for the manual instructions.
+SSH key authentication is recommended over password authentication. Run `biwa setup-ssh`
+to migrate from a password in one step, or see the [SSH Key Setup](/ssh-key-setup) guide
+for the manual instructions.
 :::
 
 ## First Run
@@ -100,26 +106,34 @@ biwa run give cs1521 lab02
 ```
 
 ::: tip
-If you're in a project directory, biwa will automatically sync your local files to the remote server before executing commands.
+If you're in a project directory, biwa will automatically sync your local files to the
+remote server before executing commands.
 :::
 
 ## Piping Input
 
-`biwa run` forwards redirected local stdin to the remote command, so piping works as expected:
+`biwa run` forwards redirected local stdin to the remote command, so piping works as
+expected:
 
 ```bash
 printf 'Hello from stdin\n' | biwa run --skip-sync cat
 ```
 
 ::: tip Current Limitation
-`biwa run` forwards both redirected stdin and interactive terminal stdin. When your local stdin is a TTY, biwa also requests a remote PTY so simple interactive commands work without waiting for local EOF.
+`biwa run` forwards both redirected stdin and interactive terminal stdin. When your
+local stdin is a TTY, biwa also requests a remote PTY so simple interactive commands
+work without waiting for local EOF.
 
-Interactive support is still partial, though: biwa forwards local `Ctrl-C` interrupts to the remote command, but it does not yet provide full terminal emulation such as raw mode or window resize propagation. For complex full-screen or highly interactive programs, use `ssh` directly for the most reliable behavior.
+Interactive support is still partial, though: biwa forwards local `Ctrl-C` interrupts to
+the remote command, but it does not yet provide full terminal emulation such as raw mode
+or window resize propagation. For complex full-screen or highly interactive programs,
+use `ssh` directly for the most reliable behavior.
 :::
 
 ## Log Output
 
-By default, biwa shows internal logs (connection status, etc.) alongside remote command output. You can control this:
+By default, biwa shows internal logs (connection status, etc.) alongside remote command
+output. You can control this:
 
 ```bash
 # Suppress biwa logs, only show remote output
@@ -132,7 +146,8 @@ biwa -s run echo "Hello"
 biwa -vv run echo "Hello"
 ```
 
-You can also set `BIWA_LOG_QUIET=true` or `BIWA_LOG_SILENT=true` in the environment for the same behavior.
+You can also set `BIWA_LOG_QUIET=true` or `BIWA_LOG_SILENT=true` in the environment for
+the same behavior.
 
 ## Next Steps
 

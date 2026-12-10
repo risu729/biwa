@@ -1,36 +1,47 @@
 # Configuration
 
-`biwa` uses a layered configuration system, allowing you to define settings globally and override them locally per project.
+`biwa` uses a layered configuration system, allowing you to define settings globally and
+override them locally per project.
 
 ::: warning Windows Not Supported
-biwa does not run natively on Windows. Please use [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for Linux). All features work seamlessly inside WSL2.
+biwa does not run natively on Windows. Please use
+[WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for
+Linux). All features work seamlessly inside WSL2.
 :::
 
 ## Configuration File Locations
 
-`biwa` looks for configuration files in the following order (later sources override earlier ones):
+`biwa` looks for configuration files in the following order (later sources override
+earlier ones):
 
-1.  **Global Configuration**:
-    - `$HOME/biwa.<ext>`
-    - `$HOME/.biwa.<ext>`
-    - `$XDG_CONFIG_HOME/biwa/config.<ext>` (usually `$HOME/.config/biwa/config.<ext>`)
+1. **Global Configuration**:
+   - `$HOME/biwa.<ext>`
+   - `$HOME/.biwa.<ext>`
+   - `$XDG_CONFIG_HOME/biwa/config.<ext>` (usually `$HOME/.config/biwa/config.<ext>`)
 
-2.  **Local Configuration (Traversed)**:
-    `biwa` searches from the current directory upwards, stopping before the home directory (which is handled as Global Configuration). Files found in deeper directories (closer to the current working directory) override those found in parent directories.
-    - `./biwa.<ext>`
-    - `./.biwa.<ext>`
-    - `./.config/biwa.<ext>`
+2. **Local Configuration (Traversed)**: `biwa` searches from the current directory
+   upwards, stopping before the home directory (which is handled as Global
+   Configuration). Files found in deeper directories (closer to the current working
+   directory) override those found in parent directories.
+   - `./biwa.<ext>`
+   - `./.biwa.<ext>`
+   - `./.config/biwa.<ext>`
 
 ::: tip Relative Path Resolution
-Any relative paths specified in your configuration (such as `ssh.key_path`) are resolved relative to **the project root** (for local configurations) or **your home directory** (for global configurations).
+Any relative paths specified in your configuration (such as `ssh.key_path`) are resolved
+relative to **the project root** (for local configurations) or **your home directory**
+(for global configurations).
 
-For example, if you set `key_path = "id_rsa"` in `./.config/biwa.toml`, it will look for the key at the project root `./id_rsa`, _not_ at `./.config/id_rsa`.
+For example, if you set `key_path = "id_rsa"` in `./.config/biwa.toml`, it will look for
+the key at the project root `./id_rsa`, _not_ at `./.config/id_rsa`.
 :::
 
-3.  **Environment Variables**:
-    - Any environment variable prefixed with `BIWA_`.
-    - Nested keys use single underscores (e.g., `BIWA_SSH_HOST=myserver` maps to `ssh.host`).
-    - Relative paths in environment variables are resolved relative to the **current working directory**.
+3. **Environment Variables**:
+   - Any environment variable prefixed with `BIWA_`.
+   - Nested keys use single underscores (e.g., `BIWA_SSH_HOST=myserver` maps to
+     `ssh.host`).
+   - Relative paths in environment variables are resolved relative to the
+     **current working directory**.
 
 ## Supported Formats
 
@@ -57,25 +68,48 @@ For example, if you set `key_path = "id_rsa"` in `./.config/biwa.toml`, it will 
 | `known_hosts`       | string? | `~/.ssh/known_hosts` | Optional known-hosts file override                                                                        |
 | `umask`             | string  | `"077"`              | Umask (3-digit octal: owner/group/other) applied to the remote SSH execution environment and sync actions |
 
-Biwa reads `Host`, `HostName`, `User`, `Port`, and `IdentityFile` from OpenSSH config. You may put `user`, `port`, and key selection in either Biwa or OpenSSH config. Equivalent duplicate values are accepted; conflicting values fail before connecting. `host` remains the lookup alias, while `HostName` supplies the network destination.
+Biwa reads `Host`, `HostName`, `User`, `Port`, and `IdentityFile` from OpenSSH config.
+You may put `user`, `port`, and key selection in either Biwa or OpenSSH config.
+Equivalent duplicate values are accepted; conflicting values fail before connecting.
+`host` remains the lookup alias, while `HostName` supplies the network destination.
 
-This is intentionally a subset of `ssh_config`. `Include`, `Match`, `IdentityAgent`, `IdentitiesOnly`, `PreferredAuthentications`, `PasswordAuthentication`, `KbdInteractiveAuthentication`, `ProxyCommand`, and `ProxyJump` behavior is not implemented. Some unsupported directives are ignored by `russh-config`; set `use_ssh_config = false` if parsing or partial support makes the result unsuitable.
+This is intentionally a subset of `ssh_config`. `Include`, `Match`, `IdentityAgent`,
+`IdentitiesOnly`, `PreferredAuthentications`, `PasswordAuthentication`,
+`KbdInteractiveAuthentication`, `ProxyCommand`, and `ProxyJump` behavior is not
+implemented. Some unsupported directives are ignored by `russh-config`; set
+`use_ssh_config = false` if parsing or partial support makes the result unsuitable.
 
 ::: tip Understanding `umask`
-The `umask` setting ensures that any directories or files synced/created on the remote server maintain secure permissions (by default `077` prevents group and other access). Only the lower three digits are supported; to set the first digit (setuid/setgid/sticky), run `umask` manually on the remote server.
+The `umask` setting ensures that any directories or files synced/created on the remote
+server maintain secure permissions (by default `077` prevents group and other access).
+Only the lower three digits are supported; to set the first digit
+(setuid/setgid/sticky), run `umask` manually on the remote server.
 
-**Note that you cannot _loosen_ the default umask set by the server itself.** For example, the UNSW CSE server has a default umask of `027`. Even if you set biwa's umask to `022`, the server's restrictiveness will take precedence during file creation.
+**Note that you cannot _loosen_ the default umask set by the server itself.** For
+example, the UNSW CSE server has a default umask of `027`. Even if you set biwa's umask
+to `022`, the server's restrictiveness will take precedence during file creation.
 
-If you need looser permissions (e.g. making a file readable by others), you must manually run `chmod`. However, be aware that biwa's umask does not protect against manual `chmod` operations. If you mistakenly run `chmod +r` or `chmod +x` without restricting it to the user (e.g., `chmod u+x`), you might accidentally grant read/execute permissions to everyone.
+If you need looser permissions (e.g. making a file readable by others), you must
+manually run `chmod`. However, be aware that biwa's umask does not protect against
+manual `chmod` operations. If you mistakenly run `chmod +r` or `chmod +x` without
+restricting it to the user (e.g., `chmod u+x`), you might accidentally grant
+read/execute permissions to everyone.
 :::
 
 ::: warning Password migration
-The old `ssh.password` boolean/string field was removed. Select `auth = "password"` explicitly. Biwa prompts when interactive, or reads the secret from `BIWA_SSH_PASSWORD`; passwords are never accepted from configuration files and are never an automatic fallback from public keys.
+The old `ssh.password` boolean/string field was removed. Select `auth = "password"`
+explicitly. Biwa prompts when interactive, or reads the secret from `BIWA_SSH_PASSWORD`;
+passwords are never accepted from configuration files and are never an automatic
+fallback from public keys.
 :::
 
 ### Host key verification
 
-`strict` is the secure default: the resolved hostname and port must already match `~/.ssh/known_hosts`. Connecting once with OpenSSH normally creates this entry. `accept-new` records an unknown key on first use but still rejects changed keys. Both policies reject a matching `@revoked` key. `insecure` accepts every key, emits a warning, and should be limited to isolated test environments.
+`strict` is the secure default: the resolved hostname and port must already match
+`~/.ssh/known_hosts`. Connecting once with OpenSSH normally creates this entry.
+`accept-new` records an unknown key on first use but still rejects changed keys. Both
+policies reject a matching `@revoked` key. `insecure` accepts every key, emits a
+warning, and should be limited to isolated test environments.
 
 ```toml
 [ssh]
@@ -88,7 +122,10 @@ known_hosts = ".biwa-known-hosts"
 ssh-keyscan -p 22 cse.unsw.edu.au >> .biwa-known-hosts
 ```
 
-Relative `known_hosts` paths follow the same rules described above: project root for local config, home directory for global config, and current directory for environment values. Verify a scanned key's fingerprint through a trusted channel before relying on it; `ssh-keyscan` alone does not authenticate the server.
+Relative `known_hosts` paths follow the same rules described above: project root for
+local config, home directory for global config, and current directory for environment
+values. Verify a scanned key's fingerprint through a trusted channel before relying on
+it; `ssh-keyscan` alone does not authenticate the server.
 
 ### `[env]` — Environment Variable Settings
 
@@ -97,7 +134,8 @@ Relative `known_hosts` paths follow the same rules described above: project root
 | `vars`           | array \| table | `[]`       | Environment variables to inherit, match, exclude, or set |
 | `forward_method` | string         | `"export"` | Use `"export"` or `"setenv"` when sending variables      |
 
-- Environment variable inheritance, wildcard matching, exclusions, and forwarding are documented in detail on [`/env-vars`](/env-vars).
+- Environment variable inheritance, wildcard matching, exclusions, and forwarding are
+  documented in detail on [`/env-vars`](/env-vars).
 
 ### `[mise]` — mise Integration Settings
 
@@ -130,7 +168,9 @@ The wrapper prefixes the command, so `biwa run 'a && b'` runs only `a` inside
 the mise environment; use `biwa run sh -c 'a && b'` to run the whole compound
 command under mise.
 
-The availability check uses the remote command's working directory and forwarded environment, including `PATH`. Shell-dependent prefixes such as `MISE_ENV=dev mise x --` skip the convenience probe and are resolved by the remote shell when executed.
+The availability check uses the remote command's working directory and forwarded
+environment, including `PATH`. Shell-dependent prefixes such as `MISE_ENV=dev mise x --`
+skip the convenience probe and are resolved by the remote shell when executed.
 
 ::: danger The `[mise]` section is global-only
 `[mise]` selects the program that wraps every remote command, so biwa reads the
@@ -171,18 +211,28 @@ documented in detail on [`/direct-commands`](/direct-commands).
 
 ##### Permission Strategies
 
-`biwa` ensures uploaded files have secure permissions (owner-only, no group/other access). Two strategies are available:
+`biwa` ensures uploaded files have secure permissions (owner-only, no group/other
+access). Two strategies are available:
 
-- **`recreate`** (default) — Deletes the remote file before re-creating it with the correct permissions set atomically at creation time. This is the most compatible strategy and works on all SFTP servers.
+- **`recreate`** (default) — Deletes the remote file before re-creating it with the
+  correct permissions set atomically at creation time. This is the most compatible
+  strategy and works on all SFTP servers.
 
-- **`setstat`** — Uses the SFTP `setstat` operation to set permissions after writing. This avoids deleting the file but **is not supported by all servers**. If `setstat` fails, biwa will log a warning suggesting you switch to `recreate`.
+- **`setstat`** — Uses the SFTP `setstat` operation to set permissions after writing.
+  This avoids deleting the file but **is not supported by all servers**. If `setstat`
+  fails, biwa will log a warning suggesting you switch to `recreate`.
 
 ::: info SFTP Server Restrictions
-Some SSH environments (notably UNSW CSE, which uses OpenSSH on networked filesystems) reject `setstat` / `fsetstat` SFTP operations with "Permission denied". If you see this error, ensure `sync.sftp.permissions` is set to `"recreate"` (the default).
+Some SSH environments (notably UNSW CSE, which uses OpenSSH on networked filesystems)
+reject `setstat` / `fsetstat` SFTP operations with "Permission denied". If you see this
+error, ensure `sync.sftp.permissions` is set to `"recreate"` (the default).
 :::
 
 ::: warning Absolute Remote Root
-It is strongly recommended to use a relative path starting with `~` for your `remote_root`. Using an absolute path (e.g., `/home/user/cache`) can lead to unexpected directory structures and permissions issues on the remote server. Biwa will emit a warning if an absolute path is detected.
+It is strongly recommended to use a relative path starting with `~` for your
+`remote_root`. Using an absolute path (e.g., `/home/user/cache`) can lead to unexpected
+directory structures and permissions issues on the remote server. Biwa will emit a
+warning if an absolute path is detected.
 :::
 
 ##### `[sync.sftp.cache]` — Sync Cache Settings
@@ -193,7 +243,10 @@ It is strongly recommended to use a relative path starting with `~` for your `re
 | `path`            | string? | State subdirectory | Directory to store sync cache files in                                                     |
 | `auto_revalidate` | boolean | `true`             | Re-hash every remote file once a day instead of trusting cached remote hashes              |
 
-The sync cache speeds up repeated syncs by reusing hashes while a file's metadata fingerprint is unchanged. Both sides check size and modification time; the remote side also checks change time, and the local side checks change time and inode on Unix. See [Hash cache](/sync-behavior#hash-cache) for how invalidation works and when to reset it.
+The sync cache speeds up repeated syncs by reusing hashes while a file's metadata
+fingerprint is unchanged. Both sides check size and modification time; the remote side
+also checks change time, and the local side checks change time and inode on Unix. See
+[Hash cache](/sync-behavior#hash-cache) for how invalidation works and when to reset it.
 
 ### `[hooks]` — Synchronization Hook Settings
 
@@ -202,24 +255,46 @@ The sync cache speeds up repeated syncs by reusing hashes while a file's metadat
 | `pre_sync`  | string? | `null`  | Local command run before synchronization uploads files |
 | `post_sync` | string? | `null`  | Local command run after a successful synchronization   |
 
-Hooks are loaded **only from global configuration** (`~/biwa.*`, `~/.biwa.*`, or the platform configuration directory's `biwa/config.*`). Hooks in automatically discovered project or ancestor configuration are ignored with a warning, so a cloned repository cannot authorize local commands. Configure hooks only for commands you trust to run in the current project's sync root; task runners such as `bun`, `cargo`, and `mise` can themselves execute project code.
+Hooks are loaded **only from global configuration** (`~/biwa.*`, `~/.biwa.*`, or the
+platform configuration directory's `biwa/config.*`). Hooks in automatically discovered
+project or ancestor configuration are ignored with a warning, so a cloned repository
+cannot authorize local commands. Configure hooks only for commands you trust to run in
+the current project's sync root; task runners such as `bun`, `cargo`, and `mise` can
+themselves execute project code.
 
 Both hooks run **locally**, never on the remote host:
 
-- `pre_sync` runs before `biwa sync` uploads files, and before the automatic sync phase of `biwa run`. Files it generates are part of the same upload.
-- `post_sync` runs after the upload succeeded. It runs before the remote command of `biwa run` starts.
-- If the sync is skipped (`biwa run --skip-sync`, or `-d` / `--remote-dir` without `--sync`, or `sync.auto = false`), neither hook runs. `biwa pull` never runs sync hooks either — they are tied to the push, not to every transfer.
-- A failing hook aborts the operation. `pre_sync` failures abort before anything is uploaded; `post_sync` failures fail the command after the upload already completed, and never run when the upload itself failed.
-- Hooks run with the resolved [sync root](/sync-behavior#sync-root) as their working directory, so `npm run build` or `cargo build` sees the project directory.
-- Hooks run after the SSH connection is established, so an unreachable host fails before a build starts.
-- Commands are split into arguments with shell word splitting (quotes are honored) and executed directly, so there is no implicit shell expansion. Use `sh -c "..."` when you need pipes, redirection, or variables. An empty hook command is rejected when the configuration loads.
-- Hook output is streamed to biwa's **stderr** so that piping `biwa run` output still yields only the remote command's stdout. `--quiet` suppresses hook stdout but keeps hook stderr, so a failing hook can still explain itself; `--silent` suppresses both.
+- `pre_sync` runs before `biwa sync` uploads files, and before the automatic sync phase
+  of `biwa run`. Files it generates are part of the same upload.
+- `post_sync` runs after the upload succeeded. It runs before the remote command of
+  `biwa run` starts.
+- If the sync is skipped (`biwa run --skip-sync`, or `-d` / `--remote-dir` without
+  `--sync`, or `sync.auto = false`), neither hook runs. `biwa pull` never runs sync
+  hooks either — they are tied to the push, not to every transfer.
+- A failing hook aborts the operation. `pre_sync` failures abort before anything is
+  uploaded; `post_sync` failures fail the command after the upload already completed,
+  and never run when the upload itself failed.
+- Hooks run with the resolved [sync root](/sync-behavior#sync-root) as their working
+  directory, so `npm run build` or `cargo build` sees the project directory.
+- Hooks run after the SSH connection is established, so an unreachable host fails before
+  a build starts.
+- Commands are split into arguments with shell word splitting (quotes are honored) and
+  executed directly, so there is no implicit shell expansion. Use `sh -c "..."` when you
+  need pipes, redirection, or variables. An empty hook command is rejected when the
+  configuration loads.
+- Hook output is streamed to biwa's **stderr** so that piping `biwa run` output still
+  yields only the remote command's stdout. `--quiet` suppresses hook stdout but keeps
+  hook stderr, so a failing hook can still explain itself; `--silent` suppresses both.
 - Hooks do not inherit biwa's stdin, so they must not be interactive.
 
 ::: warning Round trips (`--pull` / `--pull-always`)
-The verified pushed snapshot stays the pull baseline. If a file in the transfer scope is **created, modified, or removed** while `post_sync` runs — by the hook or by an editor save — the pull refuses with `Local files changed …` and preserves the local change.
+The verified pushed snapshot stays the pull baseline. If a file in the transfer scope is
+**created, modified, or removed** while `post_sync` runs — by the hook or by an editor
+save — the pull refuses with `Local files changed …` and preserves the local change.
 
-Keep local post-sync output outside the transfer scope using `.gitignore`, `.biwaignore`, `sync.exclude`, or `--exclude`. Excluded artifacts survive the pull. Generate files that should be uploaded in `pre_sync` instead.
+Keep local post-sync output outside the transfer scope using `.gitignore`,
+`.biwaignore`, `sync.exclude`, or `--exclude`. Excluded artifacts survive the pull.
+Generate files that should be uploaded in `pre_sync` instead.
 :::
 
 ```toml
@@ -242,7 +317,9 @@ pre_sync = 'sh -c "make build && date > .last-build"'
 ```
 
 ::: tip Keep hooks to one command
-Hooks are intentionally single one-line commands. For multi-step workflows, define a task with a task runner such as [mise](https://mise.jdx.dev/tasks/) and point the hook at it (for example `pre_sync = "mise run build"`).
+Hooks are intentionally single one-line commands. For multi-step workflows, define a
+task with a task runner such as [mise](https://mise.jdx.dev/tasks/) and point the hook
+at it (for example `pre_sync = "mise run build"`).
 :::
 
 ### `[clean]` — Remote Directory Cleanup Settings
@@ -253,13 +330,17 @@ Hooks are intentionally single one-line commands. For multi-step workflows, defi
 | `auto`             | boolean | `true`  | Start background cleanup after successful `biwa sync`, `biwa pull`, and `biwa run` calls |
 | `quota_thresholds` | table   | `{}`    | Map quota usage percentages (`0`–`100`) to stricter maximum directory ages               |
 
-Duration values are strings such as `"30d"`, `"12h"`, `"45m"`, `"60s"`, or `"30"` for 30 minutes. `quota_thresholds` is merged with `max_age` as the baseline `0%` threshold; if quota data is unavailable, only `max_age` applies.
+Duration values are strings such as `"30d"`, `"12h"`, `"45m"`, `"60s"`, or `"30"` for 30
+minutes. `quota_thresholds` is merged with `max_age` as the baseline `0%` threshold; if
+quota data is unavailable, only `max_age` applies.
 
-See [Remote directory cleanup](/sync-behavior#remote-directory-cleanup) for automatic cleanup behavior and manual `biwa clean` usage.
+See [Remote directory cleanup](/sync-behavior#remote-directory-cleanup) for automatic
+cleanup behavior and manual `biwa clean` usage.
 
 ## Schema Validation
 
-`biwa` provides a JSON schema to enable autocompletion and validation in editors like VS Code.
+`biwa` provides a JSON schema to enable autocompletion and validation in editors like VS
+Code.
 
 To use the schema, add the following to your configuration file:
 

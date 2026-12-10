@@ -1,14 +1,14 @@
 # Plan
 
-Status on 2026-11-16 (main
-[4c6bcac](https://github.com/risu729/biwa/commit/4c6bcac)): biwa
-[v1.0.0](https://github.com/risu729/biwa/releases/tag/v1.0.0) is released. The CLI
+Status on 2026-11-16 (main [4c6bcac](https://github.com/risu729/biwa/commit/4c6bcac)):
+biwa [v1.0.0](https://github.com/risu729/biwa/releases/tag/v1.0.0) is released. The CLI
 runs commands on UNSW CSE servers over SSH (`biwa run`), synchronizes the project
-(`biwa sync`, `biwa pull`), sets up SSH keys (`biwa setup-ssh`), forwards
-environment variables, dispatches configured [direct commands](src/direct-commands.md)
-such as `1511 autotest lab01` without typing `biwa run`, and cleans stale remote projects (`biwa clean`). The user
-docs site is deployed at [biwa.takuk.me](https://biwa.takuk.me/). Releases are cut
-by release-plz and binaries published by cargo-dist; dependency updates come from Renovate.
+(`biwa sync`, `biwa pull`), sets up SSH keys (`biwa setup-ssh`), forwards environment
+variables, dispatches configured [direct commands](src/direct-commands.md) such as
+`1511 autotest lab01` without typing `biwa run`, and cleans stale remote projects
+(`biwa clean`). The user docs site is deployed at
+[biwa.takuk.me](https://biwa.takuk.me/). Releases are cut by release-plz and binaries
+published by cargo-dist; dependency updates come from Renovate.
 
 ## Work tracking
 
