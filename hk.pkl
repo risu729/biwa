@@ -8,6 +8,8 @@ local picked =
   helpers.pick(new Listing {
     "rust"
     "github-actions"
+    "shell"
+    "hadolint"
     "oxfmt"
     "tombi"
     "yaml"
