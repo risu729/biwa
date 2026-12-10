@@ -1,6 +1,6 @@
 name: Release
-on:
-  workflow_call:
+"on":
+  workflow_call: {}
   push:
     tags:
       - v*
@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - name: Resolve release mode
         id: mode
-        run: |
+        run: |-
           if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/tags/* ]]; then
             {
               echo "publishing=true"
@@ -59,7 +59,7 @@ jobs:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Plan Release
         id: plan
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
           dist ${DIST_ARGS} --output-format=json > plan-dist-manifest.json
           jq --color-output . plan-dist-manifest.json
@@ -86,8 +86,12 @@ jobs:
       fail-fast: false
     env:
       BUILD_MANIFEST_NAME: target/distrib/${{ join(matrix.targets, '-') }}-dist-manifest.json
-      MISE_RUSTUP_HOME: ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/rustup' || '/home/runner/.local/share/mise/rustup' }}
-      MISE_CARGO_HOME: ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/cargo' || '/home/runner/.local/share/mise/cargo' }}
+      MISE_RUSTUP_HOME: >-
+        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/rustup' ||
+        '/home/runner/.local/share/mise/rustup' }}
+      MISE_CARGO_HOME: >-
+        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/cargo' ||
+        '/home/runner/.local/share/mise/cargo' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -110,18 +114,19 @@ jobs:
           cache-bin: "false"
       - name: Install dependencies
         # zizmor: ignore[template-injection] required to run arbitrary commands
-        run: |
+        run: |-
           ${{ matrix.packages_install }}
       - name: Build artifacts
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist build ${TAG_FLAG} --print=linkage --output-format=json ${DIST_ARGS} > dist-manifest.json
+          dist build ${TAG_FLAG} --print=linkage --output-format=json ${DIST_ARGS} \
+            > dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
           DIST_ARGS: ${{ matrix.dist_args }}
       - name: Store built artifact paths
         id: paths
-        run: |
+        run: |-
           {
             echo 'paths<<EOF'
             dist print-upload-files-from-manifest --manifest dist-manifest.json
@@ -133,7 +138,7 @@ jobs:
         with:
           name: artifacts-build-local-${{ join(matrix.targets, '_') }}
           if-no-files-found: error
-          path: |
+          path: |-
             ${{ steps.paths.outputs.paths }}
             ${{ env.BUILD_MANIFEST_NAME }}
   attest-local-artifacts:
@@ -191,14 +196,14 @@ jobs:
           path: target/distrib/
           merge-multiple: true
       - name: Build artifacts
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
           dist build ${TAG_FLAG} --output-format=json --artifacts=global > dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
       - name: Store built artifact paths
         id: paths
-        run: |
+        run: |-
           {
             echo "paths<<EOF"
             jq --raw-output ".upload_files[]" dist-manifest.json
@@ -210,7 +215,7 @@ jobs:
         with:
           name: artifacts-build-global
           if-no-files-found: error
-          path: |
+          path: |-
             ${{ steps.paths.outputs.paths }}
             ${{ env.BUILD_MANIFEST_NAME }}
   release:
@@ -224,7 +229,8 @@ jobs:
       github.repository_owner == 'risu729' &&
       needs.plan.outputs.publishing == 'true' &&
       needs.plan.result == 'success' &&
-      (needs.attest-local-artifacts.result == 'success' || needs.attest-local-artifacts.result == 'skipped') &&
+      (needs.attest-local-artifacts.result == 'success' ||
+      needs.attest-local-artifacts.result == 'skipped') &&
       needs.build-global-artifacts.result == 'success' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
@@ -253,14 +259,16 @@ jobs:
           merge-multiple: true
       - name: Generate dist manifest
         id: dist-manifest
-        run: |
+        run: |-
           mkdir -p target/distrib
           cp artifacts/* target/distrib/
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist host ${TAG_FLAG} --steps=upload --steps=release --output-format=json > dist-manifest.json
+          dist host ${TAG_FLAG} --steps=upload --steps=release \
+            --output-format=json > dist-manifest.json
           jq --color-output . dist-manifest.json
           {
-            echo "announcement_is_prerelease=$(jq --raw-output .announcement_is_prerelease dist-manifest.json)"
+            echo "announcement_is_prerelease=$(jq \
+              --raw-output .announcement_is_prerelease dist-manifest.json)"
             echo "announcement_title=$(jq --raw-output .announcement_title dist-manifest.json)"
             echo "announcement_github_body<<EOF"
             jq --raw-output .announcement_github_body dist-manifest.json
@@ -271,7 +279,7 @@ jobs:
       - name: Remove granular manifests
         run: rm -f artifacts/*-dist-manifest.json
       - name: Create GitHub Release
-        run: |
+        run: |-
           cat <<EOF > "${RUNNER_TEMP}/notes.txt"
           ${BODY}
           EOF
@@ -286,7 +294,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TAG: ${{ needs.plan.outputs.tag }}
-          PRERELEASE_FLAG: ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true' && '--prerelease' || '' }}
+          PRERELEASE_FLAG: >-
+            ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true' && '--prerelease'
+            || '' }}
           TITLE: ${{ steps.dist-manifest.outputs.announcement_title }}
           BODY: ${{ steps.dist-manifest.outputs.announcement_github_body }}
           RELEASE_COMMIT: ${{ github.sha }}

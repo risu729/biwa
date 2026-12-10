@@ -1,6 +1,6 @@
-amends "https://raw.githubusercontent.com/risu729/hk-config/v3.3.0/presets.pkl"
+amends "https://raw.githubusercontent.com/risu729/hk-config/v4.0.0/presets.pkl"
 
-import "https://raw.githubusercontent.com/risu729/hk-config/v3.3.0/helpers.pkl"
+import "https://raw.githubusercontent.com/risu729/hk-config/v4.0.0/helpers.pkl"
 
 subprojects = List("docs")
 
@@ -57,16 +57,6 @@ steps = (picked) {
   ["hk-validate"] = (picked["hk-validate"]) {
     // `hk validate` also loads the docs subproject's config.
     glob = ((picked["hk-validate"] as Step).glob as List<String>) + List("docs/hk.pkl")
-  }
-  ["yaml"] = (picked["yaml"] as Group) {
-    steps = ((picked["yaml"] as Group).steps) {
-      ["yamllint"] = ((picked["yaml"] as Group).steps["yamllint"]) {
-        exclude = List("**/aube-lock.yaml")
-      }
-      ["yamlfmt"] = ((picked["yaml"] as Group).steps["yamlfmt"]) {
-        exclude = List("**/aube-lock.yaml")
-      }
-    }
   }
   ["rumdl"] = (picked["rumdl"] as Group) {
     steps = ((picked["rumdl"] as Group).steps) {
