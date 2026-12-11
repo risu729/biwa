@@ -29,9 +29,11 @@ tools = { cargo-insta = { version = "1.46.3", os = ["linux/x64", "macos"] } }
 usage = '''
 flag "--lint" help="Run hk check instead of fix"
 '''
+# In GitHub Actions, also report findings as annotations and in the job summary.
 run = """
 hk \
   {% if usage.lint %}check{% else %}fix --no-stage{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
   --all --no-progress --no-fail-fast
 """
 description = "Run hk linters and formatters."
@@ -88,6 +90,9 @@ depends = ["render:*"]
 description = "Run all render tasks."
 
 ["render:schema"]
+sources = ["src/**", "Cargo.toml", "Cargo.lock", "mise.toml", "mise.lock", ".cargo/**", "build.rs", "rust-toolchain", "rust-toolchain.toml"]
+outputs = ["schema/config.json"]
+cache = { enabled = true, env = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_BOOTSTRAP", "CARGO_BUILD_TARGET", "RUSTC", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER"] }
 run = "cargo run --quiet -- schema > schema/config.json"
 description = "Generate the configuration schema."
 
