@@ -255,7 +255,8 @@ fn e2e_pull_downloads_remote_file() -> Result<()> {
 	assert_eq!(
 		fs::metadata(dir.path().join("remote.txt"))?
 			.permissions()
-			.mode() & 0o777,
+			.mode()
+			& 0o777,
 		0o700
 	);
 

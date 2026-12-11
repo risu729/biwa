@@ -1383,7 +1383,8 @@ mod tests {
 			assert_eq!(
 				fs::metadata(dir.path().join("nested"))?
 					.permissions()
-					.mode() & 0o777,
+					.mode()
+					& 0o777,
 				0o700
 			);
 		}
