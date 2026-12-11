@@ -461,10 +461,10 @@ backend = "npm:ajv-cli"
 specifiers = ["5.0.0"]
 
 [[tools.oxfmt]]
-version = "0.72.0"
-aube = { path = ".mise/locks/oxfmt/0.72.0", digest = "sha256:8cff19be82a82e83efe243f08fd8bf1a2a2f635f10384d070d7956209ddd9b44" }
+version = "0.82.0"
+aube = { path = ".mise/locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
 backend = "npm:oxfmt"
-specifiers = ["0.72.0"]
+specifiers = ["0.82.0"]
 
 [tools.oxfmt.provenance]
 repository = "github.com/oxc-project/oxc"
