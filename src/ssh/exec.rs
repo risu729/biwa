@@ -592,10 +592,6 @@ impl CtrlCForwarder {
 		let (shutdown_tx, mut shutdown_rx) = oneshot::channel();
 
 		tokio::spawn(async move {
-			#[expect(
-				clippy::integer_division_remainder_used,
-				reason = "tokio::select! macro expansion triggers this lint spuriously"
-			)]
 			loop {
 				tokio::select! {
 					result = ctrl_c() => {
@@ -939,10 +935,6 @@ async fn stream_channel_output(
 	let mut exit_status = None;
 	let mut ctrl_c_forwarder = CtrlCForwarder::spawn();
 
-	#[expect(
-		clippy::integer_division_remainder_used,
-		reason = "tokio::select! macro expansion triggers this lint spuriously"
-	)]
 	loop {
 		let recv_stdin = async {
 			if let Some(receiver) = stdin_rx.as_mut() {

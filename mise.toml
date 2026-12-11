@@ -1,7 +1,7 @@
-min_version = "2026.10.19"
+min_version = "2026.11.15"
 
 [tools]
-rust = { version = "1.99.1", profile = "default" }
+rust = { version = "1.100.1", profile = "default" }
 "aqua:EmbarkStudios/cargo-deny" = "0.22.3"
 "github:xd009642/tarpaulin" = "0.38.1"
 usage = "7.6.0"
@@ -17,14 +17,14 @@ zizmor = "1.33.1"
 typos = "1.53.0"
 rumdl = "v0.4.1"
 pkl = "0.33.1"
-release-plz = "0.3.159"
+release-plz = "0.5.0"
 cargo-dist = "v0.34.0"
 bun = "1.4.5"
 node = "26.15.0"
-oxlint = "1.72.0"
-oxfmt = "0.72.0"
+oxlint = "1.97.0"
+oxfmt = "0.82.0"
 pitchfork = "2.38.0"
-tombi = "1.11.4"
+tombi = "1.12.0"
 "npm:ajv-cli" = "5.0.0"
 jq = "1.8.2"
 yq = "4.54.3"
@@ -32,14 +32,12 @@ yq = "4.54.3"
 [settings]
 experimental = true
 lockfile = true
-lockfile_platforms = [
-  "linux-arm64",
-  "linux-arm64-musl",
-  "linux-x64",
-  "linux-x64-musl",
-  "macos-arm64",
-  "macos-x64",
-]
+# The platforms mise runs on for development and CI. Several tools publish no Intel
+# macOS build, and pitchfork none for musl, so neither is locked.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
+
+[settings.task]
+source_freshness_hash_contents = true
 
 [env]
 "_".path = ["target/debug"]

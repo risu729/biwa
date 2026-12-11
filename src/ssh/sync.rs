@@ -2522,10 +2522,6 @@ struct PullInterruptListener {
 )]
 impl PullInterruptListener {
 	/// Installs ordinary Unix termination handlers before pull staging begins.
-	#[expect(
-		clippy::integer_division_remainder_used,
-		reason = "tokio::select macro expansion uses remainder internally"
-	)]
 	fn new() -> Result<Self> {
 		let mut interrupt =
 			signal(SignalKind::interrupt()).wrap_err("Failed to install pull interrupt handler")?;
@@ -2621,10 +2617,6 @@ async fn block_pull_phase_for_test(interrupts: &PullInterruptListener, variable:
 }
 
 /// Completes one pre-commit pull phase or aborts it when termination is requested.
-#[expect(
-	clippy::integer_division_remainder_used,
-	reason = "tokio::select macro expansion uses remainder internally"
-)]
 async fn complete_pull_phase<T>(
 	interrupts: &PullInterruptListener,
 	phase: &str,
@@ -2639,10 +2631,6 @@ async fn complete_pull_phase<T>(
 }
 
 /// Applies a pull mutation plan using same-filesystem backups for rollback.
-#[expect(
-	clippy::integer_division_remainder_used,
-	reason = "tokio::select macro expansion uses remainder internally"
-)]
 async fn commit_pull_transaction_with_interrupts(
 	project_root: &Path,
 	staging_root: &Path,
@@ -4954,7 +4942,8 @@ mod tests {
 			fs::metadata(dir.path().join("nested"))
 				.unwrap()
 				.permissions()
-				.mode() & 0o777,
+				.mode()
+				& 0o777,
 			0o700
 		);
 	}
