@@ -10,6 +10,9 @@ PR that changes them.
 - PR titles use conventional commits (`type(scope): description`), checked by the
   `Lint PR title` job; see
   [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
+- The `mise audit` workflow checks the mise tool versions against OSV.dev on PRs, main
+  pushes and daily, and uploads its findings to code scanning. It is not part of
+  `CI Check`.
 
 ## Merging
 
