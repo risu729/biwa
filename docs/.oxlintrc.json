@@ -1,6 +1,6 @@
 {
 	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-	"plugins": ["import", "jsdoc", "promise", "vue"],
+	"plugins": ["import", "jsdoc", "oxc", "promise", "typescript", "unicorn", "vue"],
 	"categories": {
 		"correctness": "error",
 		"nursery": "error",
@@ -13,6 +13,9 @@
 	"rules": {
 		"eslint/no-ternary": "allow",
 		"eslint/sort-imports": "allow",
-		"import/unambiguous": "allow"
+		"import/unambiguous": "allow",
+		// The theme must load vitepress/theme before ./custom.css to keep the custom CSS later in
+		// the cascade. import/first and import/exports-last would put `export ... from` after it.
+		"unicorn/prefer-export-from": "allow"
 	}
 }
