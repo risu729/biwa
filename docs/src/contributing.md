@@ -1,13 +1,16 @@
 # Contributing
 
-Thank you for your interest in contributing to biwa! This project is a volunteer effort and is **not associated with UNSW CSE**.
+Thank you for your interest in contributing to biwa! This project is a volunteer effort
+and is **not associated with UNSW CSE**.
 
 ## Getting Started
 
 The only requirements to contribute are **mise**:
 
 1. Install **mise** (if you haven't already): [mise.jdx.dev](https://mise.jdx.dev)
+
 2. Install dependencies:
+
    ```bash
    mise install
    ```
@@ -16,26 +19,39 @@ That's it! The environment is automatically managed by mise and `mise.toml`.
 
 ## Guidelines
 
-- **Contributions Welcome**: We welcome all contributions, including bug fixes, features, and documentation improvements. Even small **typo fixes** are highly appreciated!
-- **AI Contributions**: We allow AI-generated code, but **you must understand the changes**. Submitting blindly generated code that you cannot explain or debug is discouraged. Please verify that your AI-generated code works as intended.
-- **Please be considerate**: Maintainers are volunteers. We might not have time to check every PR immediately, or fix every issue.
-- **No guarantees**: We may not merge your PR if it doesn't align with the project's goals or quality standards.
-- **Communication**: Opening an issue to discuss major changes before submitting a PR is recommended.
+- **Contributions Welcome**: We welcome all contributions, including bug fixes,
+  features, and documentation improvements. Even small **typo fixes** are highly
+  appreciated!
+- **AI Contributions**: We allow AI-generated code, but
+  **you must understand the changes**. Submitting blindly generated code that you cannot
+  explain or debug is discouraged. Please verify that your AI-generated code works as
+  intended.
+- **Please be considerate**: Maintainers are volunteers. We might not have time to check
+  every PR immediately, or fix every issue.
+- **No guarantees**: We may not merge your PR if it doesn't align with the project's
+  goals or quality standards.
+- **Communication**: Opening an issue to discuss major changes before submitting a PR is
+  recommended.
 
 ## Development Workflow
 
 1. Fork the repository.
+
 2. Create a feature branch.
+
 3. Make your changes.
+
 4. Run tests and linters:
+
    ```bash
    mise run test
    mise run check
    ```
+
 5. Submit a Pull Request.
 
-End-to-end SSH tests use the Docker Compose services in `docker-compose.yml`. `pitchfork`
-normally starts them automatically; if they are not running, use:
+End-to-end SSH tests use the Docker Compose services in `docker-compose.yml`.
+`pitchfork` normally starts them automatically; if they are not running, use:
 
 ```bash
 pitchfork start --all
@@ -107,13 +123,22 @@ GitHub Actions deploys the documentation Worker through
 
 The token needs `Individual Workers Editor` scoped only to the existing
 `biwa-docs` Worker on account `risu`. The same permission supports production
-version deployment and named Workers Preview creation and cleanup.
+version deployment and named Workers Preview creation.
 
-Routine production deployment uses `deploy-triggers: false`: it uploads the
-validated artifact, deploys that exact version, and preserves the existing
-Custom Domain without synchronizing triggers. No zone `Workers Routes`
-permission is required for this flow.
+On 2026-11-11 the owner selected routine production trigger reconciliation.
+Production uses `deploy-triggers: true`: it uploads the validated artifact,
+verifies that exact version at 100%, then synchronizes `biwa.takuk.me`,
+`workersDev: false` and `previewUrls: true`. Preview builds still omit production
+domains. The separate manual hostname workflow has been removed.
 
-Manage Custom Domain and route changes separately with suitable permissions.
-Individual-Worker tokens cannot manage Custom Domains. Keep trigger updates
-outside routine CI deployment.
+The shared action checks for domain conflicts before publication and immediately
+before synchronization, then verifies the resulting attachment. Authentication
+or verification failures fail the release; a failure after activation does not
+roll back the published version. The checks are not an atomic lock against an
+external writer, so retain the existing production concurrency.
+
+Use the existing Worker-scoped credential and verify actual legacy endpoint
+access. Add only demonstrated necessary grants; the public account-wide domain
+API's permission table does not establish that broader script permissions are
+needed. Effective credential and production synchronization verification remain
+separate from offline CI. No new route, schedule or binding is declared.

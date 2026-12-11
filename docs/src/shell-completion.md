@@ -6,7 +6,8 @@ command itself; no additional tools are required.
 
 ## Setup
 
-We recommend using `eval` to load completions in your shell configuration. This ensures completions are always up to date with the installed version of biwa.
+We recommend using `eval` to load completions in your shell configuration. This ensures
+completions are always up to date with the installed version of biwa.
 
 ### Bash
 
@@ -44,4 +45,5 @@ You should see available subcommands like `run`, `init`, `completion`, etc.
 
 ## Direct Command Activation
 
-Shell completion is separate from direct command activation. To run allowed remote commands without typing `biwa run`, see [Direct Commands](/direct-commands).
+Shell completion is separate from direct command activation. To run allowed remote
+commands without typing `biwa run`, see [Direct Commands](/direct-commands).

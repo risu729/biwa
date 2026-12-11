@@ -1,7 +1,6 @@
 name: Release
-on:
-  workflow_call:
-  # zizmor: ignore[cache-poisoning] mutually exclusive fallback
+"on":
+  workflow_call: {}
   push:
     tags:
       - v*
@@ -34,7 +33,7 @@ jobs:
           persist-credentials: false
       - name: Resolve release mode
         id: mode
-        run: |
+        run: |-
           if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/tags/* ]]; then
             {
               echo "publishing=true"
@@ -52,15 +51,15 @@ jobs:
           fi
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
-          cache: ${{ steps.mode.outputs.publishing == 'false' }}
+          version: 2026.12.5
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Plan Release
         id: plan
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
           dist ${DIST_ARGS} --output-format=json > plan-dist-manifest.json
           jq --color-output . plan-dist-manifest.json
@@ -87,8 +86,12 @@ jobs:
       fail-fast: false
     env:
       BUILD_MANIFEST_NAME: target/distrib/${{ join(matrix.targets, '-') }}-dist-manifest.json
-      MISE_RUSTUP_HOME: ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/rustup' || '/home/runner/.local/share/mise/rustup' }}
-      MISE_CARGO_HOME: ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/cargo' || '/home/runner/.local/share/mise/cargo' }}
+      MISE_RUSTUP_HOME: >-
+        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/rustup' ||
+        '/home/runner/.local/share/mise/rustup' }}
+      MISE_CARGO_HOME: >-
+        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/cargo' ||
+        '/home/runner/.local/share/mise/cargo' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,32 +99,34 @@ jobs:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
-          cache: ${{ needs.plan.outputs.publishing == 'false' }}
+          version: 2026.12.5
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Rust Cache
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-        if: ${{ needs.plan.outputs.publishing == 'false' }}
+        # zizmor: ignore[cache-poisoning] the step condition disables caching on tag refs
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           key: ${{ join(matrix.targets, '-') }}
           cache-bin: "false"
       - name: Install dependencies
         # zizmor: ignore[template-injection] required to run arbitrary commands
-        run: |
+        run: |-
           ${{ matrix.packages_install }}
       - name: Build artifacts
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist build ${TAG_FLAG} --print=linkage --output-format=json ${DIST_ARGS} > dist-manifest.json
+          dist build ${TAG_FLAG} --print=linkage --output-format=json ${DIST_ARGS} \
+            > dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
           DIST_ARGS: ${{ matrix.dist_args }}
       - name: Store built artifact paths
         id: paths
-        run: |
+        run: |-
           {
             echo 'paths<<EOF'
             dist print-upload-files-from-manifest --manifest dist-manifest.json
@@ -133,7 +138,7 @@ jobs:
         with:
           name: artifacts-build-local-${{ join(matrix.targets, '_') }}
           if-no-files-found: error
-          path: |
+          path: |-
             ${{ steps.paths.outputs.paths }}
             ${{ env.BUILD_MANIFEST_NAME }}
   attest-local-artifacts:
@@ -178,10 +183,10 @@ jobs:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
-          cache: ${{ needs.plan.outputs.publishing == 'false' }}
+          version: 2026.12.5
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Download local artifacts
@@ -191,14 +196,14 @@ jobs:
           path: target/distrib/
           merge-multiple: true
       - name: Build artifacts
-        run: |
+        run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
           dist build ${TAG_FLAG} --output-format=json --artifacts=global > dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
       - name: Store built artifact paths
         id: paths
-        run: |
+        run: |-
           {
             echo "paths<<EOF"
             jq --raw-output ".upload_files[]" dist-manifest.json
@@ -210,7 +215,7 @@ jobs:
         with:
           name: artifacts-build-global
           if-no-files-found: error
-          path: |
+          path: |-
             ${{ steps.paths.outputs.paths }}
             ${{ env.BUILD_MANIFEST_NAME }}
   release:
@@ -224,7 +229,8 @@ jobs:
       github.repository_owner == 'risu729' &&
       needs.plan.outputs.publishing == 'true' &&
       needs.plan.result == 'success' &&
-      (needs.attest-local-artifacts.result == 'success' || needs.attest-local-artifacts.result == 'skipped') &&
+      (needs.attest-local-artifacts.result == 'success' ||
+      needs.attest-local-artifacts.result == 'skipped') &&
       needs.build-global-artifacts.result == 'success' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
@@ -239,9 +245,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
           cache: false
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
@@ -253,14 +259,16 @@ jobs:
           merge-multiple: true
       - name: Generate dist manifest
         id: dist-manifest
-        run: |
+        run: |-
           mkdir -p target/distrib
           cp artifacts/* target/distrib/
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist host ${TAG_FLAG} --steps=upload --steps=release --output-format=json > dist-manifest.json
+          dist host ${TAG_FLAG} --steps=upload --steps=release \
+            --output-format=json > dist-manifest.json
           jq --color-output . dist-manifest.json
           {
-            echo "announcement_is_prerelease=$(jq --raw-output .announcement_is_prerelease dist-manifest.json)"
+            echo "announcement_is_prerelease=$(jq \
+              --raw-output .announcement_is_prerelease dist-manifest.json)"
             echo "announcement_title=$(jq --raw-output .announcement_title dist-manifest.json)"
             echo "announcement_github_body<<EOF"
             jq --raw-output .announcement_github_body dist-manifest.json
@@ -271,7 +279,7 @@ jobs:
       - name: Remove granular manifests
         run: rm -f artifacts/*-dist-manifest.json
       - name: Create GitHub Release
-        run: |
+        run: |-
           cat <<EOF > "${RUNNER_TEMP}/notes.txt"
           ${BODY}
           EOF
@@ -286,7 +294,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TAG: ${{ needs.plan.outputs.tag }}
-          PRERELEASE_FLAG: ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true' && '--prerelease' || '' }}
+          PRERELEASE_FLAG: >-
+            ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true' && '--prerelease'
+            || '' }}
           TITLE: ${{ steps.dist-manifest.outputs.announcement_title }}
           BODY: ${{ steps.dist-manifest.outputs.announcement_github_body }}
           RELEASE_COMMIT: ${{ github.sha }}
@@ -301,4 +311,4 @@ jobs:
       actions: read # for actions-timeline
     steps:
       - name: actions-timeline
-        uses: Kesin11/actions-timeline@57fc93f20c6da7fbc14063c6d24a2a5627c799ad # v3.2.0
+        uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1

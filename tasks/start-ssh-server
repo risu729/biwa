@@ -9,7 +9,7 @@ compose_pid=
 
 cleanup() {
 	trap - EXIT INT TERM
-	if [[ -n "${compose_pid}" ]]; then
+	if [[ -n ${compose_pid} ]]; then
 		kill "${compose_pid}" 2>/dev/null || true
 		wait "${compose_pid}" 2>/dev/null || true
 	fi
@@ -20,8 +20,8 @@ trap cleanup EXIT INT TERM
 docker compose up --build &
 compose_pid=$!
 
-until nc -z localhost "${BIWA_TEST_SSH_PORT}" \
-	&& nc -z localhost "${BIWA_TEST_SSH_CAPABLE_PORT}"; do
+until nc -z localhost "${BIWA_TEST_SSH_PORT}" &&
+	nc -z localhost "${BIWA_TEST_SSH_CAPABLE_PORT}"; do
 	if ! kill -0 "${compose_pid}" 2>/dev/null; then
 		wait "${compose_pid}"
 	fi

@@ -4,14 +4,21 @@ services:
       context: .
       dockerfile: tests/fixtures/ssh/Dockerfile
     ports:
-      - "${BIWA_TEST_SSH_PORT:-2222}:2222"
+      - ${BIWA_TEST_SSH_PORT:-2222}:2222
     environment:
       - USER_NAME=testuser
       - USER_PASSWORD=password123
       - PASSWORD_ACCESS=true
-      - PUBLIC_KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGqfEeyNrOxuH87ZVirsvRm72W3vrW3qJKbBqjsoKn3Z biwa-e2e
+      - >-
+          PUBLIC_KEY=ssh-ed25519
+          AAAAC3NzaC1lZDI1NTE5AAAAIGqfEeyNrOxuH87ZVirsvRm72W3vrW3qJKbBqjsoKn3Z biwa-e2e
     healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "2222"]
+      test:
+        - CMD
+        - nc
+        - -z
+        - localhost
+        - "2222"
       interval: 1s
       timeout: 1s
       retries: 30
@@ -20,14 +27,21 @@ services:
       context: .
       dockerfile: tests/fixtures/ssh-capable/Dockerfile
     ports:
-      - "${BIWA_TEST_SSH_CAPABLE_PORT:-2223}:2222"
+      - ${BIWA_TEST_SSH_CAPABLE_PORT:-2223}:2222
     environment:
       - USER_NAME=testuser
       - USER_PASSWORD=password123
       - PASSWORD_ACCESS=true
-      - PUBLIC_KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGqfEeyNrOxuH87ZVirsvRm72W3vrW3qJKbBqjsoKn3Z biwa-e2e
+      - >-
+          PUBLIC_KEY=ssh-ed25519
+          AAAAC3NzaC1lZDI1NTE5AAAAIGqfEeyNrOxuH87ZVirsvRm72W3vrW3qJKbBqjsoKn3Z biwa-e2e
     healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "2222"]
+      test:
+        - CMD
+        - nc
+        - -z
+        - localhost
+        - "2222"
       interval: 1s
       timeout: 1s
       retries: 30

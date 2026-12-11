@@ -1,0 +1,17 @@
+[global]
+# release-plz writes CHANGELOG.md and `mise run render:usage` writes docs/src/cli/.
+exclude = ["CHANGELOG.md", "docs/src/cli"]
+
+[MD013]
+line_length = 88
+code_blocks = false
+reflow = true
+
+[per-file-ignores]
+# The centered logo and title header needs HTML, which GitHub renders.
+"README.md" = ["MD033", "MD041"]
+
+[MD025]
+# VitePress doesn't render the front matter title as a heading, so a page's
+# `# ` heading stays its H1.
+front-matter-title = ""

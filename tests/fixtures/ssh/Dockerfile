@@ -1,4 +1,4 @@
-FROM lscr.io/linuxserver/openssh-server@sha256:0f535b0faa7448511b23528165e9fbd4f1fe563b861b3dcaa5ddb0ddbfe2254c
+FROM lscr.io/linuxserver/openssh-server@sha256:ae9a29b4d2cc60991396f770ada9b63bff70dbbdc270975db8abf0d319109dcf
 
 # The suite deliberately fails authentication (unauthorized keys, wrong passwords), and
 # sshd's per-source penalties would throttle the test runner's later connections.

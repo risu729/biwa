@@ -1,5 +1,5 @@
 name: CI
-on:
+"on":
   push:
     branches:
       - main
@@ -11,7 +11,7 @@ on:
       - edited
       - reopened
       - synchronize
-  workflow_dispatch:
+  workflow_dispatch: {}
   schedule:
     - cron: "0 0 * * SUN"
 concurrency:
@@ -44,7 +44,7 @@ jobs:
         id: filter
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
-          filters: |
+          filters: |-
             ci: &ci
               - 'mise.toml'
               - 'mise.lock'
@@ -85,14 +85,14 @@ jobs:
     permissions:
       pull-requests: read # for semantic PR title linting
     steps:
-      - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           # always sync with release-plz.toml
           # `Revert` or `Reapply` PR titles can't be parsed
           # ref: https://github.com/amannn/action-semantic-pull-request/issues/278
-          types: |
+          types: |-
             feat
             fix
             perf
@@ -123,11 +123,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Rust Cache
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-bin: "false"
       - name: Test (coverage)
@@ -159,11 +159,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Rust Cache
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-bin: "false"
       - name: Render
@@ -175,7 +175,7 @@ jobs:
       # runs after Lint so that drift does not hide hk findings
       - name: Check generated files are up to date
         if: ${{ !cancelled() }}
-        run: |
+        run: |-
           # --intent-to-add records untracked files so they show up in `git diff HEAD`
           # compare against HEAD, not the index, since `git add` also stages deletions
           git add --intent-to-add .
@@ -183,7 +183,8 @@ jobs:
             exit 0
           fi
           git diff HEAD || true
-          echo "::error::Generated files are out of date. Run \`mise run render\` (and \`cargo build\` if \`Cargo.lock\` changed) and commit the result."
+          echo "::error::Generated files are out of date. Run \`mise run render\` (and \`cargo" \
+            "build\` if \`Cargo.lock\` changed) and commit the result."
           exit 1
   schema:
     name: Schema
@@ -203,9 +204,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Validate schema
         run: mise run schema
   build:
@@ -224,7 +225,9 @@ jobs:
     name: Build docs
     needs:
       - paths
-    if: ${{ always() && !cancelled() && !failure() && (needs.paths.outputs.docs == 'true' || github.event_name == 'workflow_dispatch') }}
+    if: >-
+      ${{ always() && !cancelled() && !failure() && (needs.paths.outputs.docs == 'true' ||
+      github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -239,13 +242,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Build docs
         run: mise run docs:build
       - name: Validate production build
-        uses: risu729/wrangler-deploy-action@a9db854f3a31cdf3cdf28977e66f52f32fc9e8a0 # v2.2.2
+        uses: risu729/wrangler-deploy-action@52b0bb0f6c0969897cb84b47f4d5ebc3650f2d0c # v4.0.1
         with:
           mode: dry-run
           working-directory: docs
@@ -259,12 +262,105 @@ jobs:
           path: out/docs-artifact/
           if-no-files-found: error
           retention-days: 7
+  preview-docs:
+    name: Deploy docs Preview
+    needs:
+      - paths
+      - docs
+    # Fork PRs receive no Cloudflare credentials and only run validation.
+    if: >-
+      ${{ !cancelled() && !failure() && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository && needs.paths.outputs.docs
+      == 'true' }}
+    environment: preview
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read # for checkout
+      pull-requests: read # for live PR state verification
+    env:
+      MISE_ENABLE_TOOLS: bun,node
+    steps:
+      - name: Check current PR state and credentials
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |-
+          # Dependabot runs receive no Actions secrets.
+          if [[ -z "${ACCOUNT_ID}" && -z "${API_TOKEN}" ]]; then
+            echo 'No Preview credentials; skipped the Preview deployment.' \
+              >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          [[ -n "${ACCOUNT_ID}" && -n "${API_TOKEN}" ]] || exit 1
+          # Re-run superseded or closed-PR runs must not replace the current Preview.
+          pr="$(gh pr view "${PR_NUMBER}" --json state,headRefOid)"
+          if ! jq -e --arg head "${EXPECTED_HEAD}" '.state == "OPEN" and .headRefOid == $head' \
+            <<< "${pr}" > /dev/null; then
+            echo 'The PR is closed or has a newer head; skipped the Preview deployment.' \
+              >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          echo 'run=true' >> "${GITHUB_OUTPUT}"
+      - name: Checkout
+        if: ${{ steps.current.outputs.run == 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install mise
+        if: ${{ steps.current.outputs.run == 'true' }}
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.5
+      - name: Render docs
+        if: ${{ steps.current.outputs.run == 'true' }}
+        run: mise run docs:render
+      - name: Build and deploy Preview
+        id: preview
+        if: ${{ steps.current.outputs.run == 'true' }}
+        # cf previews deploy packages the rendered site with Preview context, which drops
+        # production domains.
+        uses: risu729/wrangler-deploy-action@52b0bb0f6c0969897cb84b47f4d5ebc3650f2d0c # v4.0.1
+        with:
+          mode: worker-preview
+          working-directory: docs
+          worker: biwa-docs
+          preview-name: pr-${{ github.event.pull_request.number }}
+          cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify rendered Preview page
+        if: ${{ steps.current.outputs.run == 'true' }}
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview-url }}
+          DEPLOYMENT_URL: ${{ steps.preview.outputs.deployment-url }}
+        run: |-
+          printf 'Preview URL: %s\nDeployment URL: %s\n' "${PREVIEW_URL}" "${DEPLOYMENT_URL}"
+          curl --fail --retry 5 --retry-all-errors --retry-delay 2 --silent --show-error \
+            --output /dev/null "${PREVIEW_URL}/"
+          # The stable Preview URL may already serve a newer push; the deployment URL
+          # pins this build.
+          curl --fail --retry 5 --retry-all-errors --retry-delay 2 --silent \
+            --show-error "${DEPLOYMENT_URL}/" > "${RUNNER_TEMP}/preview.html"
+          cmp docs/.vitepress/dist/index.html "${RUNNER_TEMP}/preview.html"
   deploy-docs:
     environment: production
     name: Deploy validated docs
-    needs: [docs, lint, test, schema, build]
+    needs:
+      - docs
+      - lint
+      - test
+      - schema
+      - build
     if: >-
-      ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.docs.result == 'success' && needs.lint.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch') && needs.docs.result == 'success' &&
+      needs.lint.result == 'success' && !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
@@ -280,9 +376,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Install locked deployment dependencies
         run: mise deps install bun
       - name: Download validated docs
@@ -295,12 +391,12 @@ jobs:
           EXPECTED_REVISION: ${{ github.sha }}
         run: mise run --no-deps --skip-tools docs:artifact:restore
       - name: Deploy validated docs
-        uses: risu729/wrangler-deploy-action@a9db854f3a31cdf3cdf28977e66f52f32fc9e8a0 # v2.2.2
+        uses: risu729/wrangler-deploy-action@52b0bb0f6c0969897cb84b47f4d5ebc3650f2d0c # v4.0.1
         with:
           mode: production
           working-directory: docs
           worker: biwa-docs
-          deploy-triggers: "false"
+          deploy-triggers: "true"
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   ci-check:
@@ -312,8 +408,11 @@ jobs:
       - build
       - schema
       - docs
+      - preview-docs
       - deploy-docs
-    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    if: >-
+      ${{ !cancelled() && (contains(needs.*.result, 'failure')
+      || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
@@ -329,4 +428,4 @@ jobs:
       actions: read # for actions-timeline
     steps:
       - name: actions-timeline
-        uses: Kesin11/actions-timeline@57fc93f20c6da7fbc14063c6d24a2a5627c799ad # v3.2.0
+        uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1

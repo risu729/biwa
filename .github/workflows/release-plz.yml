@@ -1,5 +1,5 @@
 name: release-plz
-on:
+"on":
   push:
     branches:
       - main
@@ -29,19 +29,33 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: "false"
       - name: Create biwa-bot GitHub App token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-contents: write # for updating branches
           permission-pull-requests: write # for creating PRs
+      - name: Prepare release version
+        # Defer the changelog to release-pr so its PR body includes the new entry.
+        run: release-plz update --no-changelog
+        env:
+          GIT_TOKEN: ${{ steps.github-app.outputs.token }}
+      - name: Render release artifacts
+        run: mise run render
+      - name: Validate release artifacts
+        run: cargo test --locked --bin biwa cli::usage::tests
       - name: Create release-plz PR
-        run: release-plz release-pr
+        # Include the regenerated files in release-plz's own commit on every update.
+        run: release-plz release-pr --allow-dirty
         env:
           GIT_TOKEN: ${{ steps.github-app.outputs.token }}
   release:
@@ -63,11 +77,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.10.10
+          version: 2026.12.5
       - name: Create biwa-bot GitHub App token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
@@ -89,4 +103,4 @@ jobs:
       actions: read # for actions-timeline
     steps:
       - name: actions-timeline
-        uses: Kesin11/actions-timeline@57fc93f20c6da7fbc14063c6d24a2a5627c799ad # v3.2.0
+        uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1
