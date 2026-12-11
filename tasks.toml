@@ -28,9 +28,11 @@ tools = { cargo-insta = "1.46.3" }
 usage = '''
 flag "--lint" help="Run hk check instead of fix"
 '''
+# In GitHub Actions, also report findings as annotations and in the job summary.
 run = """
 hk \
   {% if usage.lint %}check{% else %}fix --no-stage{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
   --all --no-progress --no-fail-fast
 """
 description = "Run hk linters and formatters."
