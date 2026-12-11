@@ -14,9 +14,6 @@ ignore = [
 	# rsa crate timing sidechannel (Marvin Attack) — no fix available upstream.
 	# Transitive dependency from russh via async-ssh2-tokio.
 	"RUSTSEC-2023-0071",
-	# unsafe-libyaml is unmaintained; retained through serde_yaml and confique's
-	# YAML support until both dependency paths migrate to a maintained parser.
-	"RUSTSEC-2024-0449",
 	# humantime is unmaintained because it wraps chrono; biwa uses it directly. The
 	# owner chose to ignore it until development resumes (2026-11-18, #1658).
 	"RUSTSEC-2026-0542",
@@ -25,6 +22,9 @@ ignore = [
 	"RUSTSEC-2026-0543",
 ]
 unused-ignored-advisory = "deny"
+# Fail when an ignored advisory has a semver-compatible fix, so the ignore is dropped
+# for the update instead.
+patched = "deny"
 
 [licenses]
 allow = [
