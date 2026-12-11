@@ -32,14 +32,9 @@ yq = "4.54.3"
 [settings]
 experimental = true
 lockfile = true
-lockfile_platforms = [
-  "linux-arm64",
-  "linux-arm64-musl",
-  "linux-x64",
-  "linux-x64-musl",
-  "macos-arm64",
-  "macos-x64",
-]
+# The platforms mise runs on for development and CI. Several tools publish no Intel
+# macOS build, and pitchfork none for musl, so neither is locked.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 
 [env]
 "_".path = ["target/debug"]
