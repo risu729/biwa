@@ -28,12 +28,6 @@ steps = (picked) {
         // release-plz generates CHANGELOG.md without a trailing newline.
         exclude = List("CHANGELOG.md")
       }
-      ["check-shebang-scripts-are-executable"] = (
-        (picked["hygiene"] as Group).steps["check-shebang-scripts-are-executable"]
-      ) {
-        // Rust inner attributes (#![...]) are misidentified as shebangs.
-        exclude = List("**/*.rs")
-      }
     }
   }
   ["oxfmt"] = (picked["oxfmt"]) {
