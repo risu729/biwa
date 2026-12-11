@@ -170,7 +170,6 @@ dependencies = [
  "ignore",
  "indicatif",
  "insta",
- "itertools",
  "json5 1.3.8",
  "nix 0.32.0",
  "pretty_assertions",
