@@ -51,7 +51,7 @@ jobs:
           fi
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
@@ -99,7 +99,7 @@ jobs:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
@@ -183,7 +183,7 @@ jobs:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
@@ -245,7 +245,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           cache: false
