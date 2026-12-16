@@ -48,6 +48,29 @@ url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-a
 url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045837"
 provenance = "github-attestations"
 
+[[tools."aqua:oxc-project/oxc/oxfmt"]]
+version = "0.83.0"
+backend = "aqua:oxc-project/oxc/oxfmt"
+specifiers = ["0.83.0"]
+
+[tools."aqua:oxc-project/oxc/oxfmt"."platforms.linux-arm64"]
+checksum = "sha256:d5b0030d10f176c8cef7ebdab6a8c872f56e2290814cf19b05fa73a2b353ffb3"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.83.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562085"
+
+[tools."aqua:oxc-project/oxc/oxfmt"."platforms.linux-x64"]
+checksum = "sha256:a5c76f580e4f57e4a853af57b6d4d8a217b1be25ad1736f5887fd64b62cd7df9"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.83.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562298"
+
+[tools."aqua:oxc-project/oxc/oxfmt"."platforms.macos-arm64"]
+checksum = "sha256:7586663017faa8b9183e867aeaf9641294131ecca81441b9fce422df06d9d03d"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.83.0/oxfmt-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562084"
+
 [[tools.bun]]
 version = "1.4.5"
 backend = "core:bun"
@@ -279,15 +302,6 @@ version = "5.0.0"
 aube = { path = ".mise/locks/npm-ajv-cli/5.0.0", digest = "sha256:de14666238c2c1fcdcb8c94d67fc7642597b3c2dcbbd3cd155c09f5ec732d209" }
 backend = "npm:ajv-cli"
 specifiers = ["5.0.0"]
-
-[[tools.oxfmt]]
-version = "0.83.0"
-aube = { path = ".mise/locks/oxfmt/0.83.0", digest = "sha256:1bc46e1d5ff8038ba265c18c8160d12397168d4f7ea6411f0ee5db32b7c1d3b9" }
-backend = "npm:oxfmt"
-specifiers = ["0.83.0"]
-
-[tools.oxfmt.provenance]
-repository = "github.com/oxc-project/oxc"
 
 [[tools.oxlint]]
 version = "1.98.0"
