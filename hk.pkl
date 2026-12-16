@@ -5,21 +5,23 @@ import "https://raw.githubusercontent.com/risu729/hk-config/v4.7.0/helpers.pkl"
 subprojects = List("docs")
 
 local picked =
-  helpers.pick(new Listing {
-    "rust"
-    "github-actions"
-    "shell"
-    "hadolint"
-    "oxfmt"
-    "tombi"
-    "yaml"
-    "typos"
-    "hygiene"
-    "rumdl"
-    "mise"
-    "hk-validate"
-    "pkl-format"
-  })
+  helpers.withNativeOxfmt(
+    helpers.pick(new Listing {
+      "rust"
+      "github-actions"
+      "shell"
+      "hadolint"
+      "oxfmt"
+      "tombi"
+      "yaml"
+      "typos"
+      "hygiene"
+      "rumdl"
+      "mise"
+      "hk-validate"
+      "pkl-format"
+    }),
+  )
 
 steps = (picked) {
   ["hygiene"] = (picked["hygiene"] as Group) {
