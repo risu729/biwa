@@ -250,7 +250,7 @@ impl AuthMode {
 	pub const fn as_str(self) -> &'static str {
 		match self {
 			Self::PublicKey => "public-key",
-			Self::Password => "password",
+			Self::Password => "password", // betterleaks:allow (auth method name)
 		}
 	}
 }
