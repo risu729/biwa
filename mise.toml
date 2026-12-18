@@ -65,7 +65,7 @@ description = "Start the SSH test servers."
 run = "cargo insta test --accept --unreferenced=auto"
 description = "Update test snapshots."
 # cargo-insta publishes no Linux arm64 build.
-tools = { cargo-insta = { version = "1.46.3", os = ["linux/x64", "macos"] } }
+tools = { cargo-insta = { version = "1.49.0", os = ["linux/x64", "macos"] } }
 
 [tasks.check]
 usage = '''
