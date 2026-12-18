@@ -7,7 +7,7 @@ services:
       - ${BIWA_TEST_SSH_PORT:-2222}:2222
     environment:
       - USER_NAME=testuser
-      - USER_PASSWORD=password123
+      - USER_PASSWORD=password123 # betterleaks:allow (test SSH server fixture)
       - PASSWORD_ACCESS=true
       - >-
           PUBLIC_KEY=ssh-ed25519
@@ -30,7 +30,7 @@ services:
       - ${BIWA_TEST_SSH_CAPABLE_PORT:-2223}:2222
     environment:
       - USER_NAME=testuser
-      - USER_PASSWORD=password123
+      - USER_PASSWORD=password123 # betterleaks:allow (test SSH server fixture)
       - PASSWORD_ACCESS=true
       - >-
           PUBLIC_KEY=ssh-ed25519
