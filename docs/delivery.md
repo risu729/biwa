@@ -1,7 +1,7 @@
 # Delivery
 
 How changes reach `main`, releases and the docs site. The workflows under
-`.github/workflows/` and `tasks.toml` are the authority; update this page in the
+`.github/workflows/` and the tasks in `mise.toml` are the authority; update this page in the
 PR that changes them.
 
 ## Pull requests

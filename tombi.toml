@@ -3,3 +3,9 @@ exclude = ["schema/fixtures/toml/**/*.toml"]
 
 [format.rules]
 indent-style = "tab"
+
+# `mise fmt` (the hk mise-fmt step) also formats the root mise config files, and always
+# indents with two spaces.
+[[overrides]]
+files.include = ["mise*.toml", ".config/mise/conf.d/*.toml"]
+format.rules.indent-style = "space"

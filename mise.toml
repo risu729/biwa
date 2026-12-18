@@ -42,8 +42,136 @@ source_freshness_hash_contents = true
 [env]
 "_".path = ["target/debug"]
 
-[task_config]
-includes = ["tasks.toml", "tasks/"]
+[tasks.build]
+run = "cargo build"
+description = "Build the project."
+
+[tasks.test]
+extends = "ssh-tests"
+run = "cargo test"
+description = "Run the tests."
+
+[tasks."test:coverage"]
+extends = "ssh-tests"
+run = "cargo tarpaulin"
+description = "Run the tests with coverage."
+
+[tasks."test:ssh-server"]
+run = "pitchfork start ssh-server --quiet"
+description = "Start the SSH test servers."
+
+[tasks."test:update-snapshot"]
+run = "cargo insta test --accept --unreferenced=auto"
+description = "Update test snapshots."
+# cargo-insta publishes no Linux arm64 build.
+tools = { cargo-insta = { version = "1.46.3", os = ["linux/x64", "macos"] } }
+
+[tasks.check]
+usage = '''
+flag "--lint" help="Run hk check instead of fix"
+'''
+# In GitHub Actions, also report findings as annotations and in the job summary.
+run = """
+hk \
+  {% if usage.lint %}check{% else %}fix --no-stage{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
+  --all --no-progress --no-fail-fast
+"""
+description = "Run hk linters and formatters."
+
+[tasks."docs:dev"]
+run = "bun run vitepress dev"
+dir = "docs"
+description = "Start VitePress development server."
+
+[tasks."docs:render"]
+run = "bun run vitepress build"
+dir = "docs"
+hide = true
+description = "Render the complete VitePress site before packaging."
+
+[tasks."docs:build"]
+depends = ["docs:render"]
+run = "bun run cf build"
+dir = "docs"
+description = "Build VitePress documentation for production."
+
+[tasks."docs:artifact:pack"]
+# Archive only the artifact already validated by the deployment action.
+run = '''
+set -eu
+jq -e '.buildContext.isPreview == false and .buildContext.mode == "production"' docs/.cloudflare/output/v1/config.json
+jq -e '.name == "biwa-docs"' docs/.cloudflare/output/v1/workers/default/worker.config.json
+mkdir -p out/docs-artifact
+tar -C docs -czf out/docs-artifact/build.tar.gz .cloudflare/output/v1
+git rev-parse HEAD > out/docs-artifact/revision
+(cd out/docs-artifact && sha256sum build.tar.gz revision > SHA256SUMS)
+'''
+description = "Archive the validated production docs without rebuilding."
+
+[tasks."docs:artifact:restore"]
+run = '''
+set -eu
+: "${EXPECTED_REVISION:?Expected commit revision is required}"
+(cd out/docs-artifact && sha256sum --check SHA256SUMS)
+test "$(cat out/docs-artifact/revision)" = "${EXPECTED_REVISION}"
+tar -C docs -xzf out/docs-artifact/build.tar.gz
+jq -e '.buildContext.isPreview == false and .buildContext.mode == "production"' docs/.cloudflare/output/v1/config.json
+jq -e '.name == "biwa-docs"' docs/.cloudflare/output/v1/workers/default/worker.config.json
+'''
+description = "Verify and restore production docs for EXPECTED_REVISION without rebuilding."
+
+[tasks."docs:preview"]
+run = "bun run vitepress preview"
+dir = "docs"
+description = "Preview built VitePress documentation."
+
+[tasks.render]
+depends = ["render:*"]
+description = "Run all render tasks."
+
+[tasks."render:schema"]
+sources = [
+  ".cargo/**",
+  "src/**",
+  "Cargo.lock",
+  "Cargo.toml",
+  "build.rs",
+  "mise.lock",
+  "mise.toml",
+  "rust-toolchain",
+  "rust-toolchain.toml",
+]
+outputs = ["schema/config.json"]
+cache = { enabled = true, env = [
+  "RUSTFLAGS",
+  "CARGO_ENCODED_RUSTFLAGS",
+  "RUSTC_BOOTSTRAP",
+  "CARGO_BUILD_TARGET",
+  "RUSTC",
+  "RUSTC_WRAPPER",
+  "RUSTC_WORKSPACE_WRAPPER",
+] }
+run = "cargo run --quiet -- schema > schema/config.json"
+description = "Generate the configuration schema."
+
+[tasks."render:usage"]
+run = [
+  "cargo run --quiet -- usage > biwa.usage.kdl",
+  "rm -rf docs/src/cli && mkdir -p docs/src/cli",
+  "usage generate markdown -m --out-dir docs/src/cli --url-prefix /cli --html-encode --file biwa.usage.kdl",
+]
+description = "Generate usage spec and CLI reference docs."
+
+[tasks.schema]
+depends = ["schema:*"]
+description = "Validate config schema."
+
+[tasks."schema:tombi"]
+depends = ["{% if env.CI is defined %}{% else %}render:schema{% endif %}"]
+run = "tombi lint --error-on-warnings"
+dir = "schema"
+description = "Validate config schema with Tombi."
 
 [task_templates."ssh-tests"]
 depends = ["test:ssh-server"]

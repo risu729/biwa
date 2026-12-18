@@ -108,7 +108,7 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 - Tooling: `mise` manages tool versions and task aliases.
 - Docs site: VitePress app in `docs/`, using Bun, TypeScript, oxlint, oxfmt, and rumdl
   for Markdown.
-- CI entrypoints: see `tasks.toml` and `.github/workflows/ci.yml`.
+- CI entrypoints: see the `[tasks]` of `mise.toml` and `.github/workflows/ci.yml`.
 - Rust edition: 2024.
 - Preferred local runner for common workflows: `mise run <task>`.
 
@@ -127,7 +127,10 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
   usage, so you usually do not need to run them manually.
 - Rust is pinned in `mise.toml`; CI force-reinstalls Rust through mise.
 - Bun is required for docs tasks.
-- Use `mise run <task>` for named tasks from `tasks.toml`.
+- Use `mise run <task>` for named tasks from `mise.toml`.
+- Define tasks in `mise.toml` under `[tasks]` and put file tasks in `mise-tasks/`,
+  which mise loads by default; do not add a `tasks.toml` or `[task_config] includes`
+  (owner decision, 2026-12-18).
 - Use `mise x -- <command>` when you need mise-managed tools or env vars loaded
   explicitly for an arbitrary command.
 - `mise x --` is usually unnecessary, but if a binary is not found or the environment
