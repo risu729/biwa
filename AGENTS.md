@@ -130,7 +130,7 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 - Use `mise run <task>` for named tasks from `mise.toml`.
 - Define tasks in `mise.toml` under `[tasks]` and put file tasks in `mise-tasks/`,
   which mise loads by default; do not add a `tasks.toml` or `[task_config] includes`
-  (owner decision, 2026-12-18).
+  (owner, 2026-12-18 18:04 UTC).
 - Use `mise x -- <command>` when you need mise-managed tools or env vars loaded
   explicitly for an arbitrary command.
 - `mise x --` is usually unnecessary, but if a binary is not found or the environment
