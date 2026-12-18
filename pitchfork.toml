@@ -4,11 +4,11 @@
 general.mise = true
 
 [daemons.ssh-server]
-run = "./tasks/start-ssh-server"
+run = "./mise-tasks/start-ssh-server"
 port = { expect = [2222, 2223], bump = true }
 watch = [
 	"docker-compose.yml",
-	"tasks/start-ssh-server",
+	"mise-tasks/start-ssh-server",
 	"tests/fixtures/ssh/Dockerfile",
 	"tests/fixtures/ssh-capable/Dockerfile",
 ]

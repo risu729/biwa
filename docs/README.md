@@ -23,7 +23,7 @@ Read this page, then the [plan](plan.md), before starting work.
 | [Agent instructions](../AGENTS.md) | Commands, code conventions and agent workflow rules               | Update with the tooling or rule change                        |
 | [User docs site](src/index.md)     | Installation, configuration, CLI reference for users              | Derived: update with the code or document that owns each fact |
 
-Code, `mise.toml`, `tasks.toml` and the workflows under `.github/workflows/` are the
+Code, `mise.toml` and the workflows under `.github/workflows/` are the
 authority for what the project does now. A document that disagrees with them is
 stale; fix the document in the same PR.
 

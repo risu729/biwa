@@ -52,7 +52,6 @@ jobs:
             docs:
               - *ci
               - 'docs/**'
-              - 'tasks.toml'
             build: &build
               - *ci
               - 'Cargo.toml'
@@ -68,15 +67,13 @@ jobs:
               - 'pitchfork.toml'
               - 'schema/config.json'
               - 'schema/fixtures/**'
-              - 'tasks/start-ssh-server'
+              - 'mise-tasks/start-ssh-server'
               - 'tests/**'
               - 'tarpaulin.toml'
-              - 'tasks.toml'
             schema:
               - *ci
               - 'schema/**'
-              - 'tasks/schema/**'
-              - 'tasks.toml'
+              - 'mise-tasks/schema/**'
   pr-title:
     name: Lint PR title
     if: ${{ github.event_name == 'pull_request' }}
