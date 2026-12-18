@@ -31,10 +31,11 @@ yq = "4.55.1"
 
 [settings]
 experimental = true
+# Create mise.lock for new configs as well (unset only maintains existing ones).
+# Lock mise's default platforms except Intel macOS, Windows and, until pitchfork
+# (no musl build) is removed in #1818, musl.
 lockfile = true
-# The platforms mise runs on for development and CI. Several tools publish no Intel
-# macOS build, and pitchfork none for musl, so neither is locked.
-lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 
 [settings.task]
 source_freshness_hash_contents = true
