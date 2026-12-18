@@ -28,7 +28,7 @@ jobs:
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Resolve release mode
@@ -51,9 +51,9 @@ jobs:
           fi
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.10
+          version: 2026.12.11
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
@@ -68,7 +68,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           DIST_ARGS: ${{ steps.mode.outputs.dist_args }}
       - name: Upload dist manifest
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: artifacts-plan-dist-manifest
           path: plan-dist-manifest.json
@@ -94,20 +94,20 @@ jobs:
         '/home/runner/.local/share/mise/cargo' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.10
+          version: 2026.12.11
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Rust Cache
         # zizmor: ignore[cache-poisoning] the step condition disables caching on tag refs
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: Swatinem/rust-cache@v2.9.3
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           key: ${{ join(matrix.targets, '-') }}
@@ -134,7 +134,7 @@ jobs:
           } >> "${GITHUB_OUTPUT}"
           cp dist-manifest.json "${BUILD_MANIFEST_NAME}"
       - name: Upload artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: artifacts-build-local-${{ join(matrix.targets, '_') }}
           if-no-files-found: error
@@ -154,13 +154,13 @@ jobs:
       attestations: write # for attestation
     steps:
       - name: Download local artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: artifacts-build-local-*
           path: target/distrib/
           merge-multiple: true
       - name: Attest build provenance
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: target/distrib/*
   build-global-artifacts:
@@ -178,19 +178,19 @@ jobs:
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install mise
         id: install-mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.10
+          version: 2026.12.11
           cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Download local artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: artifacts-*
           path: target/distrib/
@@ -211,7 +211,7 @@ jobs:
           } >> "${GITHUB_OUTPUT}"
           cp dist-manifest.json "${BUILD_MANIFEST_NAME}"
       - name: Upload artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: artifacts-build-global
           if-no-files-found: error
@@ -241,18 +241,18 @@ jobs:
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.10
+          version: 2026.12.11
           cache: false
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Download local and global artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: artifacts-*
           path: artifacts
@@ -311,4 +311,4 @@ jobs:
       actions: read # for actions-timeline
     steps:
       - name: actions-timeline
-        uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1
+        uses: Kesin11/actions-timeline@v3.2.1
