@@ -25,7 +25,6 @@ pitchfork = "2.39.0"
 tombi = "1.12.0"
 "npm:ajv-cli" = "5.0.0"
 jq = "1.8.2"
-yq = "4.55.1"
 
 [settings]
 experimental = true
