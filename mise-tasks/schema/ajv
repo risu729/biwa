@@ -12,12 +12,7 @@ rm --force "${generated}"/*.json
 for file in "${fixtures}"/toml/*.toml; do
 	[[ -f ${file} ]] || continue
 	base=$(basename "${file}" .toml)
-	# yq converts empty TOML to null, but ajv expects an empty object
-	if [[ ! -s ${file} ]]; then
-		echo '{}' >"${generated}/${base}.json"
-	else
-		yq --input-format toml --output-format json "${file}" >"${generated}/${base}.json"
-	fi
+	bun -e 'console.log(JSON.stringify(Bun.TOML.parse(await Bun.stdin.text())))' <"${file}" >"${generated}/${base}.json"
 done
 
 failed=0

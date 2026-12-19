@@ -31,13 +31,13 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.11
+          version: 2026.12.12
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
           cache-bin: "false"
       - name: Create the risu729-biwa-bot GitHub App token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
@@ -79,9 +79,9 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.11
+          version: 2026.12.12
       - name: Create the risu729-biwa-bot GitHub App token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
