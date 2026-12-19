@@ -168,8 +168,6 @@ jobs:
       - name: Lint
         run: mise run --jobs 1 --continue-on-error check --lint
         env:
-          # hk profile for the checks that call the GitHub API (hk-config ADR 0004).
-          HK_PROFILE: ci
           GITHUB_TOKEN: ${{ github.token }}
       # runs after Lint so that drift does not hide hk findings
       - name: Check generated files are up to date
