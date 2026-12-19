@@ -37,7 +37,7 @@ jobs:
         with:
           cache-bin: "false"
       - name: Create the risu729-biwa-bot GitHub App token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
@@ -81,7 +81,7 @@ jobs:
         with:
           version: 2026.12.11
       - name: Create the risu729-biwa-bot GitHub App token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
