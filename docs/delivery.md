@@ -11,14 +11,18 @@ the PR that changes them.
   `Lint PR title` job; see
   [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
 - The `mise audit` workflow checks the mise tool versions against OSV.dev on PRs, main
-  pushes and daily, and uploads its findings to code scanning. It is not part of
-  `CI Check`.
+  pushes and daily, and uploads its findings to code scanning. It is separate from
+  the required CI jobs.
+
+The `Build verification` guard covers only the reusable build. It skips on
+success or when `Detect changes` excludes the build. Check the selected build
+results and the other required jobs separately.
 
 ## Merging
 
-A code PR needs an independent subagent review. After that review and a green
-`CI Check` on the PR, the agent merges it itself, without waiting for the owner
-(owner, 2026-11-16 17:07 UTC).
+A code PR needs an independent subagent review. After that review and passing required
+checks on the PR, the agent merges it itself, without waiting for the owner (owner,
+2026-11-16 17:07 UTC).
 
 Plans and proposals get an independent subagent review before the owner sees them.
 
@@ -32,7 +36,7 @@ Plans and proposals get an independent subagent review before the owner sees the
 - Same-repository PRs use named Workers Previews. After `docs:render`, the
   action runs `cf previews deploy`, which packages the site with Preview
   context, as Cloudflare documents; cf has no standalone Preview build. The
-  CI job is required by `CI Check`, so a broken Preview build or deployment
+  branch ruleset requires this CI job, so a broken Preview build or deployment
   blocks merging. Fork PRs only run validation; runs without Preview
   credentials, such as Dependabot's, skip the Preview. Superseded PR runs are
   cancelled with the rest of CI, and the job checks that the PR is open at the

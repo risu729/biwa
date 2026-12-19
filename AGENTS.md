@@ -43,8 +43,8 @@ message is left out because biwa has no browser extension.
 - While a design is still under discussion, write no ADR, code or PR for it until the
   owner approves it.
 - Have an independent subagent review a plan or proposal before the owner sees it.
-- One PR per scope. A code PR needs an independent subagent review; after that and a
-  green `CI Check`, merge it yourself ([merging](docs/delivery.md#merging)).
+- One PR per scope. A code PR needs an independent subagent review; after that and
+  passing required checks, merge it yourself ([merging](docs/delivery.md#merging)).
 - Work in cloud sessions and test in cloud Chromium with Playwright first.
 - Never request access to the owner's device. Only checks that need the owner's real
   Chrome, profile or real accounts go to a local session: push the branch and send the
