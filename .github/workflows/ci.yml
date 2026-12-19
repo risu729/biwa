@@ -396,8 +396,23 @@ jobs:
           deploy-triggers: "true"
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-  ci-check:
-    name: CI Check
+  # A skipped guard is expected. Only a bad matrix result needs a runner.
+  build-guard:
+    name: Build verification
+    needs:
+      - paths
+      - build
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'pull_request' || github.event_name == 'push') && !(
+      (needs.paths.outputs.build == 'true' && needs.build.result == 'success') ||
+      (needs.paths.outputs.build == 'false' && needs.build.result == 'skipped')) }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: exit 1
+  actions-timeline:
+    name: Generate Actions Timeline
     needs:
       - pr-title
       - test
@@ -407,17 +422,7 @@ jobs:
       - docs
       - preview-docs
       - deploy-docs
-    if: >-
-      ${{ !cancelled() && (contains(needs.*.result, 'failure')
-      || contains(needs.*.result, 'cancelled')) }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - run: exit 1
-  actions-timeline:
-    name: Generate Actions Timeline
-    needs:
-      - ci-check
+      - build-guard
     if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
