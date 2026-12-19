@@ -128,6 +128,10 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 - Rust is pinned in `mise.toml`; CI force-reinstalls Rust through mise.
 - Bun is required for docs tasks.
 - Use `mise run <task>` for named tasks from `mise.toml`.
+- Outside CI, `mise install` also installs the pre-commit hook: the
+  `[hooks] postinstall` in `mise.toml` runs `hk install --mise`. Commit through
+  the pre-commit hook, which runs the hk checks on the staged files before CI
+  does; do not bypass it with `git commit --no-verify` or `HK=0`.
 - Define tasks in `mise.toml` under `[tasks]` and put file tasks in `mise-tasks/`,
   which mise loads by default; do not add a `tasks.toml` or `[task_config] includes`
   (owner, 2026-12-18 18:04 UTC).

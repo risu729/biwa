@@ -183,3 +183,10 @@ BIWA_TEST_SSH_CAPABLE_PORT = { default = "{{ exec(command='pitchfork status ssh-
 auto = true
 dir = "docs"
 run = "bun install --frozen-lockfile"
+
+[hooks]
+postinstall = """
+{% if env.CI is undefined %}
+  hk install --mise
+{% endif %}
+"""
