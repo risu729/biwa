@@ -1,7 +1,6 @@
 # ref: https://release-plz.dev/docs/config
 
 [workspace]
-pr_labels = ["release"]
 # cargo-dist will create GitHub releases
 git_release_enable = false
 # we don't expose API, so semver don't need to be strictly checked
