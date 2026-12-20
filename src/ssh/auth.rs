@@ -604,12 +604,13 @@ mod tests {
     #[serial]
     #[tokio::test]
     async fn resolve_auth_uses_environment_password_in_password_mode() -> Result<()> {
-        let _password = EnvCleanup::set("BIWA_SSH_PASSWORD", "secret");
+        let password = format!("{:016x}", getrandom::u64()?);
+        let _password = EnvCleanup::set("BIWA_SSH_PASSWORD", &password);
         let mut config = Config::default();
         config.ssh.auth = AuthMode::Password;
 
         let plan = resolve_auth(&config, &target()).await?;
-        assert_eq!(plan.methods, vec![Method::with_password("secret")]);
+        assert_eq!(plan.methods, vec![Method::with_password(&password)]);
         Ok(())
     }
 
