@@ -10,7 +10,6 @@
     ".vitepress/**/*.vue",
     "vite-env.d.ts"
   ],
-  "exclude": ["node_modules", "dist"],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
     "types": ["bun", "vite/client"]
