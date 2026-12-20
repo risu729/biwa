@@ -1,11 +1,36 @@
-amends "https://raw.githubusercontent.com/risu729/hk-config/v9.1.0/presets.pkl"
+amends "https://raw.githubusercontent.com/risu729/hk-config/v9.3.0/presets.pkl"
 
-import "https://raw.githubusercontent.com/risu729/hk-config/v9.1.0/helpers.pkl"
+import "https://raw.githubusercontent.com/risu729/hk-config/v9.3.0/helpers.pkl"
 
 local picked = helpers.pick(new Listing { "oxlint" })
 
 steps = (picked) {
-  ["oxlint"] = (picked["oxlint"]) {
+  // Preserve the VitePress import order and allow named re-exports in the theme.
+  ["oxlint"] = (
+    helpers.oxlintWith(
+      helpers.workerLint
+        + List(
+          "--jsdoc-plugin",
+          "--vue-plugin",
+          "-D",
+          "nursery",
+          "-D",
+          "pedantic",
+          "-D",
+          "restriction",
+          "-D",
+          "style",
+          "-A",
+          "eslint/no-ternary",
+          "-A",
+          "eslint/sort-imports",
+          "-A",
+          "import/unambiguous",
+          "-A",
+          "unicorn/prefer-export-from",
+        ),
+    )
+  ) {
     glob = List(".vitepress/**/*.ts", "**/*.js", "**/*.ts", "**/*.vue")
   }
   ["tsc"] = new Step {
