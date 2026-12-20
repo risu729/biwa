@@ -1,4 +1,1 @@
 extends = ["https://raw.githubusercontent.com/risu729/hk-config/v9.3.0/tombi.toml"]
-
-[files]
-exclude = ["schema/fixtures/toml/**/*.toml"]

@@ -26,6 +26,19 @@ local picked =
   )
 
 steps = (picked) {
+  // Schema fixtures include intentionally invalid TOML.
+  ["tombi"] = (picked["tombi"] as Group) {
+    steps = ((picked["tombi"] as Group).steps) {
+      ["tombi"] = ((picked["tombi"] as Group).steps["tombi"]) {
+        exclude = List("schema/fixtures/toml/**/*.toml")
+      }
+      ["tombi-format"] = ((picked["tombi"] as Group).steps["tombi-format"]) {
+        exclude =
+          (((picked["tombi"] as Group).steps["tombi-format"] as Step).exclude as List<String>)
+            + List("schema/fixtures/toml/**/*.toml")
+      }
+    }
+  }
   // Allow the centered logo and let VitePress front matter precede a visible H1.
   ["rumdl"] =
     helpers.markdown(
