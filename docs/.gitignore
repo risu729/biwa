@@ -1,5 +1,4 @@
 node_modules/
-*.tsbuildinfo
 /.vitepress/cache/
 /.vitepress/dist/
 .wrangler/
