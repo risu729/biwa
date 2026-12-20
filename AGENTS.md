@@ -65,7 +65,7 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 - Do not set a configuration option to the value its tool already uses. Leave it unset
   unless the repository needs a different value. This covers every tool configuration
   here, including `.github/renovate.json`, `mise.toml`, `hk.pkl`, `deny.toml`,
-  `release-plz.toml`, `dist-workspace.toml`, `tombi.toml`, `rumdl.toml`,
+  `release-plz.toml`, `dist-workspace.toml`, `tombi.toml`,
   `docs/tsconfig.json` and the linter and formatter configurations. Check the default in
   the tool's source at the version in use, not in its documentation.
 - Keep a value equal to the default when it overrides a different value from an extended
@@ -224,8 +224,8 @@ Do not test against a real UNSW CSE account for now (owner, 2026-11-16 17:27 UTC
 
 ### Formatting
 
-- Run `cargo fmt` or `hk fix --all --step rustfmt --no-stage` after Rust edits.
-- Rust formatting uses hard tabs; `rustfmt.toml` sets `hard_tabs = true`.
+- Run `hk fix --all --step rustfmt --no-stage` after Rust edits.
+- The shared rustfmt step passes `--config hard_tabs=true` for hard tabs.
 - Match existing layout and let rustfmt own spacing and wrapping.
 
 ### Imports
