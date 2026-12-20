@@ -7,10 +7,10 @@ general.mise = true
 run = "./mise-tasks/start-ssh-server"
 port = { expect = [2222, 2223], bump = true }
 watch = [
-	"docker-compose.yml",
-	"mise-tasks/start-ssh-server",
-	"tests/fixtures/ssh/Dockerfile",
-	"tests/fixtures/ssh-capable/Dockerfile",
+  "docker-compose.yml",
+  "mise-tasks/start-ssh-server",
+  "tests/fixtures/ssh/Dockerfile",
+  "tests/fixtures/ssh-capable/Dockerfile",
 ]
 auto = ["start", "stop"]
 # an image layer transfer occasionally wedges at 0 bytes on CI runners; BuildKit

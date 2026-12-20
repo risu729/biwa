@@ -2,24 +2,24 @@
 
 [graph]
 targets = [
-	"aarch64-apple-darwin",
-	"aarch64-unknown-linux-gnu",
-	"x86_64-unknown-linux-gnu",
-	"x86_64-unknown-linux-musl",
+  "aarch64-apple-darwin",
+  "aarch64-unknown-linux-gnu",
+  "x86_64-unknown-linux-gnu",
+  "x86_64-unknown-linux-musl",
 ]
 all-features = true
 
 [advisories]
 ignore = [
-	# rsa crate timing sidechannel (Marvin Attack) — no fix available upstream.
-	# Transitive dependency from russh via async-ssh2-tokio.
-	"RUSTSEC-2023-0071",
-	# humantime is unmaintained because it wraps chrono; biwa uses it directly. The
-	# owner chose to ignore it until development resumes (2026-11-18, #1658).
-	"RUSTSEC-2026-0542",
-	# chrono is unmaintained; used directly and through russh-sftp. Ignored with
-	# humantime until development resumes (owner, 2026-11-18, #1658).
-	"RUSTSEC-2026-0543",
+  # rsa crate timing sidechannel (Marvin Attack) — no fix available upstream.
+  # Transitive dependency from russh via async-ssh2-tokio.
+  "RUSTSEC-2023-0071",
+  # humantime is unmaintained because it wraps chrono; biwa uses it directly. The
+  # owner chose to ignore it until development resumes (2026-11-18, #1658).
+  "RUSTSEC-2026-0542",
+  # chrono is unmaintained; used directly and through russh-sftp. Ignored with
+  # humantime until development resumes (owner, 2026-11-18, #1658).
+  "RUSTSEC-2026-0543",
 ]
 unused-ignored-advisory = "deny"
 # Fail when an ignored advisory has a semver-compatible fix, so the ignore is dropped
@@ -28,12 +28,12 @@ patched = "deny"
 
 [licenses]
 allow = [
-	"MIT",
-	"Apache-2.0",
-	"Unicode-3.0",
-	"BSD-3-Clause",
-	"ISC",
-	"MPL-2.0",
+  "MIT",
+  "Apache-2.0",
+  "Unicode-3.0",
+  "BSD-3-Clause",
+  "ISC",
+  "MPL-2.0",
 ]
 unused-allowed-license = "deny"
 unused-license-exception = "deny"
@@ -42,41 +42,41 @@ unused-license-exception = "deny"
 multiple-versions-include-dev = true
 wildcards = "deny"
 skip = [
-	# Transitive parser and SSH/RustCrypto stacks intentionally carry multiple
-	# versions until their upstream dependency trees converge.
-	{ name = "aead" },
-	{ name = "aes" },
-	{ name = "aes-gcm" },
-	{ name = "block-buffer" },
-	{ name = "block-padding" },
-	{ name = "cbc" },
-	{ name = "chacha20" },
-	{ name = "cipher" },
-	{ name = "const-oid" },
-	{ name = "cpufeatures" },
-	{ name = "crypto-common" },
-	{ name = "ctr" },
-	{ name = "digest" },
-	{ name = "generic-array" },
-	{ name = "getrandom" },
-	{ name = "ghash" },
-	{ name = "hashbrown" },
-	{ name = "hmac" },
-	{ name = "inout" },
-	{ name = "json5" },
-	{ name = "nix" },
-	{ name = "pbkdf2" },
-	{ name = "pem-rfc7468" },
-	{ name = "polyval" },
-	{ name = "rand" },
-	{ name = "rand_core" },
-	{ name = "sha1" },
-	{ name = "sha2" },
-	{ name = "toml" },
-	{ name = "toml_datetime" },
-	{ name = "unicode-width" },
-	{ name = "universal-hash" },
-	{ name = "winnow" },
+  # Transitive parser and SSH/RustCrypto stacks intentionally carry multiple
+  # versions until their upstream dependency trees converge.
+  { name = "aead" },
+  { name = "aes" },
+  { name = "aes-gcm" },
+  { name = "block-buffer" },
+  { name = "block-padding" },
+  { name = "cbc" },
+  { name = "chacha20" },
+  { name = "cipher" },
+  { name = "const-oid" },
+  { name = "cpufeatures" },
+  { name = "crypto-common" },
+  { name = "ctr" },
+  { name = "digest" },
+  { name = "generic-array" },
+  { name = "getrandom" },
+  { name = "ghash" },
+  { name = "hashbrown" },
+  { name = "hmac" },
+  { name = "inout" },
+  { name = "json5" },
+  { name = "nix" },
+  { name = "pbkdf2" },
+  { name = "pem-rfc7468" },
+  { name = "polyval" },
+  { name = "rand" },
+  { name = "rand_core" },
+  { name = "sha1" },
+  { name = "sha2" },
+  { name = "toml" },
+  { name = "toml_datetime" },
+  { name = "unicode-width" },
+  { name = "universal-hash" },
+  { name = "winnow" },
 ]
 
 [sources]

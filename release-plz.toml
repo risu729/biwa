@@ -48,19 +48,19 @@ body = """
 {% endfor %}\n
 """
 commit_parsers = [
-	{ message = "^feat", group = "<!-- 0 -->⛰️ Features" },
-	{ message = "^fix", group = "<!-- 1 -->🐛 Bug Fixes" },
-	{ message = "^perf", group = "<!-- 2 -->⚡ Performance" },
-	{ message = "^refactor", group = "<!-- 3 -->🚜 Refactor" },
-	{ message = "^docs", group = "<!-- 4 -->📚 Documentation" },
-	{ message = "^test", group = "<!-- 5 -->🧪 Testing" },
-	{ message = "^style", group = "<!-- 6 -->🎨 Styling" },
-	{ message = "^build", group = "<!-- 7 -->🏗️ Build System" },
-	{ message = "^ci", group = "<!-- 8 -->🤖 Continuous Integration" },
-	{ message = "^chore", group = "<!-- 9 -->🧹 Chore" },
-	{ message = "^revert", group = "<!-- 10 -->◀️ Revert" },
-	# Renovate dependency updates
-	{ message = '^(chore|fix|ci)\(deps\):', group = "<!-- 99 -->📦️ Dependency Updates", scope = "" },
-	{ message = "^chore: release", skip = true },
+  { message = "^feat", group = "<!-- 0 -->⛰️ Features" },
+  { message = "^fix", group = "<!-- 1 -->🐛 Bug Fixes" },
+  { message = "^perf", group = "<!-- 2 -->⚡ Performance" },
+  { message = "^refactor", group = "<!-- 3 -->🚜 Refactor" },
+  { message = "^docs", group = "<!-- 4 -->📚 Documentation" },
+  { message = "^test", group = "<!-- 5 -->🧪 Testing" },
+  { message = "^style", group = "<!-- 6 -->🎨 Styling" },
+  { message = "^build", group = "<!-- 7 -->🏗️ Build System" },
+  { message = "^ci", group = "<!-- 8 -->🤖 Continuous Integration" },
+  { message = "^chore", group = "<!-- 9 -->🧹 Chore" },
+  { message = "^revert", group = "<!-- 10 -->◀️ Revert" },
+  # Renovate dependency updates
+  { message = '^(chore|fix|ci)\(deps\):', group = "<!-- 99 -->📦️ Dependency Updates", scope = "" },
+  { message = "^chore: release", skip = true },
 ]
 link_parsers = [{ pattern = "#(\\d+)", href = "{{ remote.link }}/issues/$1" }]

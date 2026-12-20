@@ -1,5 +1,5 @@
 name: CI
-"on":
+'on':
   push:
     branches:
       - main
@@ -13,7 +13,7 @@ name: CI
       - synchronize
   workflow_dispatch: {}
   schedule:
-    - cron: "0 0 * * SUN"
+    - cron: '0 0 * * SUN'
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      contents: read # for checkout and changed files
-      pull-requests: read # for changed files
+      contents: read  # for checkout and changed files
+      pull-requests: read  # for changed files
     outputs:
       build: ${{ steps.filter.outputs.build }}
       docs: ${{ steps.filter.outputs.docs }}
@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      pull-requests: read # for semantic PR title linting
+      pull-requests: read  # for semantic PR title linting
     steps:
       - uses: amannn/action-semantic-pull-request@v6.1.4
         env:
@@ -109,8 +109,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
-      id-token: write # for codecov
+      contents: read  # for checkout
+      id-token: write  # for codecov
     env:
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
@@ -126,7 +126,7 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          cache-bin: "false"
+          cache-bin: 'false'
       - name: Test (coverage)
         run: mise run test:coverage
       - name: Show SSH service logs
@@ -146,7 +146,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     env:
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
@@ -162,7 +162,7 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          cache-bin: "false"
+          cache-bin: 'false'
       - name: Render
         run: mise run --jobs 1 --continue-on-error render
       - name: Lint
@@ -213,10 +213,10 @@ jobs:
     if: ${{ !cancelled() && !failure() && needs.paths.outputs.build == 'true' }}
     # All permissions in the callee workflow are required for the reusable workflow
     permissions:
-      contents: write # for release checkout and GitHub release creation
-      attestations: write # for release artifact attestations
-      id-token: write # for release artifact attestations
-      actions: read # for release artifact downloads
+      contents: write  # for release checkout and GitHub release creation
+      attestations: write  # for release artifact attestations
+      id-token: write  # for release artifact attestations
+      actions: read  # for release artifact downloads
     uses: $/.github/workflows/release.yml
   docs:
     name: Build docs
@@ -228,7 +228,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     env:
       MISE_ENABLE_TOOLS: bun,node,jq
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
@@ -273,8 +273,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
-      contents: read # for checkout
-      pull-requests: read # for live PR state verification
+      contents: read  # for checkout
+      pull-requests: read  # for live PR state verification
     env:
       MISE_ENABLE_TOOLS: bun,node
     steps:
@@ -364,7 +364,7 @@ jobs:
       group: docs-production
       cancel-in-progress: false
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     env:
       MISE_ENABLE_TOOLS: bun,node,jq
     steps:
@@ -393,7 +393,7 @@ jobs:
           mode: production
           working-directory: docs
           worker: biwa-docs
-          deploy-triggers: "true"
+          deploy-triggers: 'true'
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   # A skipped guard is expected. Only a bad matrix result needs a runner.
@@ -427,7 +427,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      actions: read # for actions-timeline
+      actions: read  # for actions-timeline
     steps:
       - name: actions-timeline
         uses: Kesin11/actions-timeline@v3.2.1

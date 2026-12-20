@@ -1,18 +1,18 @@
 # Delivery
 
 How changes reach `main`, releases and the docs site. The workflows under
-`.github/workflows/` and the tasks in `mise.toml` are the authority; update this page in
-the PR that changes them.
+`.github/workflows/` and the tasks in `mise.toml` are the authority; update this
+page in the PR that changes them.
 
 ## Pull requests
 
 - One PR per scope (owner, 2026-11-16 17:07 UTC).
-- PR titles use conventional commits (`type(scope): description`), checked by the
-  `Lint PR title` job; see
+- PR titles use conventional commits (`type(scope): description`), checked by
+  the `Lint PR title` job; see
   [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
-- The `mise audit` workflow checks the mise tool versions against OSV.dev on PRs, main
-  pushes and daily, and uploads its findings to code scanning. It is separate from
-  the required CI jobs.
+- The `mise audit` workflow checks the mise tool versions against OSV.dev on
+  PRs, main pushes and daily, and uploads its findings to code scanning. It is
+  separate from the required CI jobs.
 
 The `Build verification` guard covers only the reusable build. It skips on
 success or when `Detect changes` excludes the build. Check the selected build
@@ -20,19 +20,20 @@ results and the other required jobs separately.
 
 ## Merging
 
-A code PR needs an independent subagent review. After that review and passing required
-checks on the PR, the agent merges it itself, without waiting for the owner (owner,
-2026-11-16 17:07 UTC).
+A code PR needs an independent subagent review. After that review and passing
+required checks on the PR, the agent merges it itself, without waiting for the
+owner (owner, 2026-11-16 17:07 UTC).
 
-Plans and proposals get an independent subagent review before the owner sees them.
+Plans and proposals get an independent subagent review before the owner sees
+them.
 
 ## Docs deployment
 
 - Deploy docs through `risu729/wrangler-deploy-action` v4 and pinned cf.
 - `docs:build` depends on the shared `docs:render` task, then packages the
-  complete site with the Cloudflare Vite plugin. Production
-  restores the validated artifact after CI checks pass, then reconciles configured
-  triggers after verifying the deployed version.
+  complete site with the Cloudflare Vite plugin. Production restores the
+  validated artifact after CI checks pass, then reconciles configured triggers
+  after verifying the deployed version.
 - Same-repository PRs use named Workers Previews. After `docs:render`, the
   action runs `cf previews deploy`, which packages the site with Preview
   context, as Cloudflare documents; cf has no standalone Preview build. The

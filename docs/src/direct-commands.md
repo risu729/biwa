@@ -1,7 +1,7 @@
 # Direct Commands
 
-Direct commands let selected command names dispatch through `biwa` without typing
-`biwa run`. For example:
+Direct commands let selected command names dispatch through `biwa` without
+typing `biwa run`. For example:
 
 ```bash
 1511 autotest lab01
@@ -24,8 +24,9 @@ bin_dir = "~/.local/share/biwa/bin"
 dcc = ["--skip-sync", "--remote-dir", "~/dcc"]
 ```
 
-The table key is the exact command name. Its value is a list of `biwa run` options
-inserted before that command. An empty list uses the normal run defaults.
+The table key is the exact command name. Its value is a list of `biwa run`
+options inserted before that command. An empty list uses the normal run
+defaults.
 
 Direct command settings are intentionally global-only. Project-local
 `direct.commands` entries are ignored when selecting a shim, but the resulting
@@ -44,11 +45,11 @@ Reconcile the configured shims:
 biwa activate install
 ```
 
-This creates one symlink per `direct.commands` entry, updates symlinks whose biwa
-target changed, and uses a manifest in the shim directory to remove only stale
-symlinks previously created by biwa. Existing non-symlink files and untracked
-symlinks are preserved; use `--force` to replace an existing untracked entry
-whose name is explicitly configured.
+This creates one symlink per `direct.commands` entry, updates symlinks whose
+biwa target changed, and uses a manifest in the shim directory to remove only
+stale symlinks previously created by biwa. Existing non-symlink files and
+untracked symlinks are preserved; use `--force` to replace an existing untracked
+entry whose name is explicitly configured.
 
 The links point directly to the `biwa` executable. When invoked through a link,
 biwa reads its executable name and expands the invocation into the equivalent
@@ -78,4 +79,5 @@ biwa activate --shell fish | source
 
 Activation removes earlier occurrences of the shim directory and appends it once
 to `PATH`, so an existing local executable wins when it appears earlier. Run
-`biwa activate doctor` to show the global shim directory and configured commands.
+`biwa activate doctor` to show the global shim directory and configured
+commands.

@@ -1,5 +1,5 @@
 name: Release
-"on":
+'on':
   workflow_call: {}
   push:
     tags:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     outputs:
       val: ${{ steps.plan.outputs.manifest }}
       tag: ${{ steps.mode.outputs.tag }}
@@ -80,7 +80,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     strategy:
       matrix: ${{ fromJson(needs.plan.outputs.val).ci.github.artifacts_matrix }}
       fail-fast: false
@@ -111,7 +111,7 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           key: ${{ join(matrix.targets, '-') }}
-          cache-bin: "false"
+          cache-bin: 'false'
       - name: Install dependencies
         # zizmor: ignore[template-injection] required to run arbitrary commands
         run: |-
@@ -144,14 +144,14 @@ jobs:
   attest-local-artifacts:
     name: Attest local artifacts
     needs:
-      - plan # required for safe context access
+      - plan  # required for safe context access
       - build-local-artifacts
     if: ${{ github.event_name == 'push' && needs.plan.outputs.publishing == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      id-token: write # for attestation
-      attestations: write # for attestation
+      id-token: write  # for attestation
+      attestations: write  # for attestation
     steps:
       - name: Download local artifacts
         uses: actions/download-artifact@v8.0.2
@@ -166,12 +166,12 @@ jobs:
   build-global-artifacts:
     name: Build global artifacts
     needs:
-      - plan # required for safe context access
+      - plan  # required for safe context access
       - build-local-artifacts
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     env:
       BUILD_MANIFEST_NAME: target/distrib/global-dist-manifest.json
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
@@ -221,7 +221,7 @@ jobs:
   release:
     name: Release
     needs:
-      - plan # required for safe context access
+      - plan  # required for safe context access
       - attest-local-artifacts
       - build-global-artifacts
     if: |-
@@ -235,7 +235,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: write # for checkout and create release
+      contents: write  # for checkout and create release
     env:
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
       MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
@@ -308,7 +308,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      actions: read # for actions-timeline
+      actions: read  # for actions-timeline
     steps:
       - name: actions-timeline
         uses: Kesin11/actions-timeline@v3.2.1

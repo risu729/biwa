@@ -4,11 +4,11 @@ This directory holds two kinds of documentation:
 
 - `docs/src/` is the user-facing VitePress site published at
   [biwa.takuk.me](https://biwa.takuk.me/). VitePress builds only `docs/src/`
-  (`srcDir: "src"` in `docs/.vitepress/config.ts`), so nothing else in `docs/` is
-  published.
+  (`srcDir: "src"` in `docs/.vitepress/config.ts`), so nothing else in `docs/`
+  is published.
 - The Markdown files directly in `docs/` and its other subdirectories are for
-  maintainers and agents: the plan, decisions, delivery and dated research. They are
-  read on GitHub.
+  maintainers and agents: the plan, decisions, delivery and dated research. They
+  are read on GitHub.
 
 Read this page, then the [plan](plan.md), before starting work.
 
@@ -29,18 +29,19 @@ stale; fix the document in the same PR.
 
 ## Recording decisions
 
-Every design decision the owner makes is recorded in this repository. A large one
-gets an [ADR](adr/README.md); a smaller one goes in the `docs/` page that owns the
-topic, with the date and time (UTC) of the owner's message, for example
-"(owner, 2026-11-11 09:20 UTC)". A decision that exists only in a chat, a thread or
-an agent's memory is not recorded. Land the record with the implementation PR, or
-as its own docs PR.
+Every design decision the owner makes is recorded in this repository. A large
+one gets an [ADR](adr/README.md); a smaller one goes in the `docs/` page that
+owns the topic, with the date and time (UTC) of the owner's message, for example
+"(owner, 2026-11-11 09:20 UTC)". A decision that exists only in a chat, a thread
+or an agent's memory is not recorded. Land the record with the implementation
+PR, or as its own docs PR.
 
-While a design is still being discussed, write no ADR, code or PR for it until the
-owner approves it. Mark unresolved choices as open questions in the
+While a design is still being discussed, write no ADR, code or PR for it until
+the owner approves it. Mark unresolved choices as open questions in the
 [plan](plan.md#open-questions) rather than writing them as decisions.
 
-Keep one authoritative location for each fact and link to it instead of copying it.
+Keep one authoritative location for each fact and link to it instead of copying
+it.
 
 The layout and update rules on this page and in the ADR and research indexes are
 conventions an agent proposed, modeled on the reference repositories below; the

@@ -2,5 +2,5 @@
 # Keep this in the project exceptions file so it can land before the dependency
 # without relaxing deny.toml's unused-license checks.
 exceptions = [
-	{ crate = "ar_archive_writer", allow = ["Apache-2.0 WITH LLVM-exception"] },
+  { crate = "ar_archive_writer", allow = ["Apache-2.0 WITH LLVM-exception"] },
 ]

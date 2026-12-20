@@ -1,18 +1,18 @@
 {
-	"$schema": "https://www.schemastore.org/tsconfig",
-	"extends": "@risu729/tsconfigs/bundler",
-	"include": [
-		"cloudflare.config.ts",
-		"vite.config.ts",
-		"src/**/*.ts",
-		"src/**/*.vue",
-		".vitepress/**/*.ts",
-		".vitepress/**/*.vue",
-		"vite-env.d.ts"
-	],
-	"exclude": ["node_modules", "dist"],
-	"compilerOptions": {
-		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
-		"types": ["bun", "vite/client"]
-	}
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "extends": "@risu729/tsconfigs/bundler",
+  "include": [
+    "cloudflare.config.ts",
+    "vite.config.ts",
+    "src/**/*.ts",
+    "src/**/*.vue",
+    ".vitepress/**/*.ts",
+    ".vitepress/**/*.vue",
+    "vite-env.d.ts"
+  ],
+  "exclude": ["node_modules", "dist"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+    "types": ["bun", "vite/client"]
+  }
 }
