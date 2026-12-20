@@ -1,7 +1,7 @@
 # Environment Variables
 
-`biwa` can forward local environment variables to the remote process (inheritance), send
-explicit values, and expand wildcard rules.
+`biwa` can forward local environment variables to the remote process
+(inheritance), send explicit values, and expand wildcard rules.
 
 ## Config Keys
 
@@ -38,8 +38,8 @@ API_KEY = "secret"
 vars = [{ NODE_ENV = "production" }, { API_KEY = "secret" }]
 ```
 
-- `NAME` or `NAME = true` inherits the local value from your machine to the remote
-  process.
+- `NAME` or `NAME = true` inherits the local value from your machine to the
+  remote process.
 - `NAME=value` or `NAME = "value"` sends a literal value.
 
 ## Wildcards And Negation
@@ -56,7 +56,8 @@ vars = ["NODE_*", "!*PATH"]
 - `!*PATH` removes already-selected variables whose names end in `PATH`.
 - Prefer targeted patterns like `NODE_*`, `AWS_*`, or `CARGO_*`.
 - Avoid mixing catch-all `*` with explicit variable names in the same `env.vars`
-  section; if you need broad matching, use specific prefixes plus exclusions instead.
+  section; if you need broad matching, use specific prefixes plus exclusions
+  instead.
 
 ### Evaluation Order
 
@@ -68,9 +69,9 @@ deterministically:
    `API_KEY = "secret"` override inherited values.
 3. **Exclusions** — removal rules like `!*PATH = true` apply last.
 
-This means an explicit value always takes priority over a pattern-inherited one. For
-example, with `NODE_* = true` and `NODE_ENV = "prod"`, even if the local machine has
-`NODE_ENV = "dev"`, the result will be `NODE_ENV = "prod"`.
+This means an explicit value always takes priority over a pattern-inherited one.
+For example, with `NODE_* = true` and `NODE_ENV = "prod"`, even if the local
+machine has `NODE_ENV = "dev"`, the result will be `NODE_ENV = "prod"`.
 
 ## `BIWA_ENV_VARS`
 
@@ -88,7 +89,8 @@ BIWA_ENV_VARS=NODE_* biwa run --skip-sync env
 
 ## `biwa run --env`
 
-`biwa run` supports repeated flags, such as names, wildcards, and `KEY=value` pairs:
+`biwa run` supports repeated flags, such as names, wildcards, and `KEY=value`
+pairs:
 
 ```bash
 biwa run --env NODE_ENV --env API_KEY env
@@ -100,12 +102,13 @@ CLI `--env` values override config-defined env vars with the same name.
 
 ## Forwarding Methods
 
-- `export` prepends shell-safe `export KEY=VALUE` statements to the remote command. This
-  is the default and most compatible mode.
+- `export` prepends shell-safe `export KEY=VALUE` statements to the remote
+  command. This is the default and most compatible mode.
 - `setenv` uses SSH `setenv` requests before running the command.
 
 ::: warning UNSW CSE
-UNSW CSE does not support SSH `setenv`, so use `env.forward_method = "export"` there.
+UNSW CSE does not support SSH `setenv`, so use `env.forward_method = "export"`
+there.
 :::
 
 ## mise Integration
@@ -243,5 +246,5 @@ Those values often differ between your local machine and the remote host.
 
 ## Security
 
-Inherited variables are injected into the remote process environment. Be careful when
-sending secrets, and prefer only the variables you actually need.
+Inherited variables are injected into the remote process environment. Be careful
+when sending secrets, and prefer only the variables you actually need.

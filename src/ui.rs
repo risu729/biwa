@@ -6,14 +6,14 @@ use indicatif::{ProgressBar, ProgressStyle};
 /// # Panics
 /// Panics if the default spinner template is invalid.
 pub fn create_spinner<S: Into<String>>(message: S) -> ProgressBar {
-	let sp = ProgressBar::new_spinner();
-	sp.set_style(
-		ProgressStyle::default_spinner()
-			.tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏")
-			.template("{spinner:.cyan} {msg}")
-			.expect("invalid spinner template"),
-	);
-	sp.set_message(message.into());
-	sp.enable_steady_tick(Duration::from_millis(80));
-	sp
+    let sp = ProgressBar::new_spinner();
+    sp.set_style(
+        ProgressStyle::default_spinner()
+            .tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏")
+            .template("{spinner:.cyan} {msg}")
+            .expect("invalid spinner template"),
+    );
+    sp.set_message(message.into());
+    sp.enable_steady_tick(Duration::from_millis(80));
+    sp
 }

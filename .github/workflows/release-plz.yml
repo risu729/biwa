@@ -1,5 +1,5 @@
 name: release-plz
-"on":
+'on':
   push:
     branches:
       - main
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
+      contents: read  # for checkout
     environment: release
     env:
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
@@ -35,15 +35,15 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          cache-bin: "false"
+          cache-bin: 'false'
       - name: Create the risu729-biwa-bot GitHub App token
         uses: actions/create-github-app-token@v3.5.0
         id: github-app
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          permission-contents: write # for updating branches
-          permission-pull-requests: write # for creating PRs
+          permission-contents: write  # for updating branches
+          permission-pull-requests: write  # for creating PRs
       - name: Prepare release version
         # Defer the changelog to release-pr so its PR body includes the new entry.
         run: release-plz update --no-changelog
@@ -64,8 +64,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: read # for checkout
-      id-token: write # for trusted publishing
+      contents: read  # for checkout
+      id-token: write  # for trusted publishing
     environment: release
     env:
       MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
@@ -86,7 +86,7 @@ jobs:
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          permission-contents: write # for creating tags
+          permission-contents: write  # for creating tags
       - name: Release
         run: release-plz release
         env:
@@ -100,7 +100,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      actions: read # for actions-timeline
+      actions: read  # for actions-timeline
     steps:
       - name: actions-timeline
         uses: Kesin11/actions-timeline@v3.2.1

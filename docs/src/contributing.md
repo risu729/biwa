@@ -1,13 +1,14 @@
 # Contributing
 
-Thank you for your interest in contributing to biwa! This project is a volunteer effort
-and is **not associated with UNSW CSE**.
+Thank you for your interest in contributing to biwa! This project is a volunteer
+effort and is **not associated with UNSW CSE**.
 
 ## Getting Started
 
 The only requirements to contribute are **mise**:
 
-1. Install **mise** (if you haven't already): [mise.jdx.dev](https://mise.jdx.dev)
+1. Install **mise** (if you haven't already):
+   [mise.jdx.dev](https://mise.jdx.dev)
 
 2. Install dependencies:
 
@@ -23,15 +24,15 @@ That's it! The environment is automatically managed by mise and `mise.toml`.
   features, and documentation improvements. Even small **typo fixes** are highly
   appreciated!
 - **AI Contributions**: We allow AI-generated code, but
-  **you must understand the changes**. Submitting blindly generated code that you cannot
-  explain or debug is discouraged. Please verify that your AI-generated code works as
-  intended.
-- **Please be considerate**: Maintainers are volunteers. We might not have time to check
-  every PR immediately, or fix every issue.
-- **No guarantees**: We may not merge your PR if it doesn't align with the project's
-  goals or quality standards.
-- **Communication**: Opening an issue to discuss major changes before submitting a PR is
-  recommended.
+  **you must understand the changes**. Submitting blindly generated code that
+  you cannot explain or debug is discouraged. Please verify that your
+  AI-generated code works as intended.
+- **Please be considerate**: Maintainers are volunteers. We might not have time
+  to check every PR immediately, or fix every issue.
+- **No guarantees**: We may not merge your PR if it doesn't align with the
+  project's goals or quality standards.
+- **Communication**: Opening an issue to discuss major changes before submitting
+  a PR is recommended.
 
 ## Development Workflow
 
@@ -57,9 +58,9 @@ End-to-end SSH tests use the Docker Compose services in `docker-compose.yml`.
 pitchfork start --all
 ```
 
-`pitchfork` assigns worktree-specific SSH ports when the defaults are already in use.
-Run tests through `mise run test` so the resolved ports are passed to the end-to-end
-test helpers.
+`pitchfork` assigns worktree-specific SSH ports when the defaults are already in
+use. Run tests through `mise run test` so the resolved ports are passed to the
+end-to-end test helpers.
 
 ## Testing
 
@@ -81,11 +82,11 @@ mise run test
 mise run check --lint
 ```
 
-Run SSH end-to-end tests for behavior that depends on the server, SFTP, or remote
-shell execution. For parser, configuration, and sync-planning changes, prefer a
-focused unit test first. When adding coverage for a risk-prone path, generate a
-local coverage report with `mise run test:coverage`; the HTML report is written to
-`tarpaulin-report.html`.
+Run SSH end-to-end tests for behavior that depends on the server, SFTP, or
+remote shell execution. For parser, configuration, and sync-planning changes,
+prefer a focused unit test first. When adding coverage for a risk-prone path,
+generate a local coverage report with `mise run test:coverage`; the HTML report
+is written to `tarpaulin-report.html`.
 
 Regenerate checked-in artifacts whenever their inputs change:
 
@@ -99,10 +100,10 @@ mise run test:update-snapshot
 ```
 
 `render:schema` caches the generated schema by source content, dependency locks,
-resolved tools and Rust build flags. Repeated runs reuse the result, and mise restores a
-deleted or edited `schema/config.json` from the local artifact cache. Use
-`mise run --force render:schema` to regenerate it unconditionally; tests and checks
-continue to run normally.
+resolved tools and Rust build flags. Repeated runs reuse the result, and mise
+restores a deleted or edited `schema/config.json` from the local artifact cache.
+Use `mise run --force render:schema` to regenerate it unconditionally; tests and
+checks continue to run normally.
 
 ## Documentation
 
@@ -127,8 +128,8 @@ version deployment and named Workers Preview creation.
 On 2026-11-11 the owner selected routine production trigger reconciliation.
 Production uses `deploy-triggers: true`: it uploads the validated artifact,
 verifies that exact version at 100%, then synchronizes `biwa.takuk.me`,
-`workersDev: false` and `previewUrls: true`. Preview builds still omit production
-domains. The separate manual hostname workflow has been removed.
+`workersDev: false` and `previewUrls: true`. Preview builds still omit
+production domains. The separate manual hostname workflow has been removed.
 
 The shared action checks for domain conflicts before publication and immediately
 before synchronization, then verifies the resulting attachment. Authentication
