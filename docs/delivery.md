@@ -10,9 +10,11 @@ page in the PR that changes them.
 - PR titles use conventional commits (`type(scope): description`), checked by
   the `Lint PR title` job; see
   [AGENTS.md](../AGENTS.md#commit-message-and-pr-title-conventions).
-- The `mise audit` workflow checks the mise tool versions against OSV.dev on
-  PRs, main pushes and daily, and uploads its findings to code scanning. It is
-  separate from the required CI jobs.
+- The optional `Audit mise tools` job runs on PRs that change mise TOML
+  files, `mise.lock` or the audit workflow, on every push to `main`, daily
+  and on manual dispatch. It checks supported project tools against
+  OSV. Review warnings and code scanning alerts when adding or updating
+  tools. Findings do not block merging. An incomplete audit fails the job.
 
 The `Build verification` guard covers only the reusable build. It skips on
 success or when `Detect changes` excludes the build. Check the selected build
