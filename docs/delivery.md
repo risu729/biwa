@@ -6,6 +6,11 @@ page in the PR that changes them.
 
 ## Pull requests
 
+Use labels for issues only (recorded 2026-12-20 at 17:02 UTC, 02:02 JST on
+December 21). The [release workflow](../.github/workflows/release-plz.yml)
+uses [release-plz](../release-plz.toml) without a PR label. Release-plz
+[finds open release PRs by branch prefix](https://github.com/release-plz/release-plz/blob/release-plz-v0.5.0/crates/release_plz_core/src/command/release_pr/mod.rs#L142-L146).
+
 - One PR per scope (owner, 2026-11-16 17:07 UTC).
 - PR titles use conventional commits (`type(scope): description`), checked by
   the `Lint PR title` job; see
