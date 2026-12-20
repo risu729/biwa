@@ -22,7 +22,7 @@ node = "26.15.1"
 oxlint = "1.98.0"
 "aqua:oxc-project/oxc/oxfmt" = "0.83.0"
 pitchfork = "2.39.0"
-tombi = "1.12.0"
+tombi = "1.12.1"
 "npm:ajv-cli" = "5.0.0"
 jq = "1.8.2"
 
