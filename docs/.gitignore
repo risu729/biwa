@@ -10,5 +10,6 @@ node_modules/
 !.env.sample
 !.env.template
 .dev.vars
+.dev.vars~
 .dev.vars.*
 !.dev.vars.example
