@@ -34,7 +34,8 @@ jobs:
       - name: Resolve release mode
         id: mode
         run: |-
-          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/tags/* ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == \
+            refs/tags/* ]]; then
             {
               echo "publishing=true"
               echo "tag=${GITHUB_REF_NAME}"
@@ -63,7 +64,8 @@ jobs:
           # shellcheck disable=SC2086 # intentional word-splitting
           dist ${DIST_ARGS} --output-format=json > plan-dist-manifest.json
           jq --color-output . plan-dist-manifest.json
-          echo "manifest=$(jq --compact-output . plan-dist-manifest.json)" >> "${GITHUB_OUTPUT}"
+          echo "manifest=$(jq --compact-output . plan-dist-manifest.json)" >> \
+            "${GITHUB_OUTPUT}"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DIST_ARGS: ${{ steps.mode.outputs.dist_args }}
@@ -85,12 +87,15 @@ jobs:
       matrix: ${{ fromJson(needs.plan.outputs.val).ci.github.artifacts_matrix }}
       fail-fast: false
     env:
-      BUILD_MANIFEST_NAME: target/distrib/${{ join(matrix.targets, '-') }}-dist-manifest.json
+      BUILD_MANIFEST_NAME: >-
+        target/distrib/${{ join(matrix.targets, '-') }}-dist-manifest.json
       MISE_RUSTUP_HOME: >-
-        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/rustup' ||
+        ${{ startsWith(matrix.runner, 'macos') &&
+        '/Users/runner/.local/share/mise/rustup' ||
         '/home/runner/.local/share/mise/rustup' }}
       MISE_CARGO_HOME: >-
-        ${{ startsWith(matrix.runner, 'macos') && '/Users/runner/.local/share/mise/cargo' ||
+        ${{ startsWith(matrix.runner, 'macos') &&
+        '/Users/runner/.local/share/mise/cargo' ||
         '/home/runner/.local/share/mise/cargo' }}
     steps:
       - name: Checkout
@@ -106,7 +111,7 @@ jobs:
         env:
           MISE_ENABLE_TOOLS: rust,cargo-dist
       - name: Rust Cache
-        # zizmor: ignore[cache-poisoning] the step condition disables caching on tag refs
+        # zizmor: ignore[cache-poisoning] caching is disabled on tags
         uses: Swatinem/rust-cache@v2.9.3
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
@@ -119,7 +124,8 @@ jobs:
       - name: Build artifacts
         run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist build ${TAG_FLAG} --print=linkage --output-format=json ${DIST_ARGS} \
+          dist build ${TAG_FLAG} --print=linkage --output-format=json \
+            ${DIST_ARGS} \
             > dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
@@ -146,7 +152,9 @@ jobs:
     needs:
       - plan  # required for safe context access
       - build-local-artifacts
-    if: ${{ github.event_name == 'push' && needs.plan.outputs.publishing == 'true' }}
+    if: >-
+      ${{ github.event_name == 'push' && needs.plan.outputs.publishing == 'true'
+      }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
@@ -198,7 +206,8 @@ jobs:
       - name: Build artifacts
         run: |-
           # shellcheck disable=SC2086 # intentional word-splitting
-          dist build ${TAG_FLAG} --output-format=json --artifacts=global > dist-manifest.json
+          dist build ${TAG_FLAG} --output-format=json --artifacts=global > \
+            dist-manifest.json
         env:
           TAG_FLAG: ${{ needs.plan.outputs.tag-flag }}
       - name: Store built artifact paths
@@ -269,7 +278,8 @@ jobs:
           {
             echo "announcement_is_prerelease=$(jq \
               --raw-output .announcement_is_prerelease dist-manifest.json)"
-            echo "announcement_title=$(jq --raw-output .announcement_title dist-manifest.json)"
+            echo "announcement_title=$(jq --raw-output \
+              .announcement_title dist-manifest.json)"
             echo "announcement_github_body<<EOF"
             jq --raw-output .announcement_github_body dist-manifest.json
             echo "EOF"
@@ -295,7 +305,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TAG: ${{ needs.plan.outputs.tag }}
           PRERELEASE_FLAG: >-
-            ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true' && '--prerelease'
+            ${{ steps.dist-manifest.outputs.announcement_is_prerelease == 'true'
+            && '--prerelease'
             || '' }}
           TITLE: ${{ steps.dist-manifest.outputs.announcement_title }}
           BODY: ${{ steps.dist-manifest.outputs.announcement_github_body }}

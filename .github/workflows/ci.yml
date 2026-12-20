@@ -24,7 +24,8 @@ defaults:
 jobs:
   paths:
     name: Detect changes
-    if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+    if: >-
+      ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -88,7 +89,8 @@ jobs:
         with:
           # always sync with release-plz.toml
           # `Revert` or `Reapply` PR titles can't be parsed
-          # ref: https://github.com/amannn/action-semantic-pull-request/issues/278
+          # ref:
+          # https://github.com/amannn/action-semantic-pull-request/issues/278
           types: |-
             feat
             fix
@@ -173,21 +175,24 @@ jobs:
       - name: Check generated files are up to date
         if: ${{ !cancelled() }}
         run: |-
-          # --intent-to-add records untracked files so they show up in `git diff HEAD`
-          # compare against HEAD, not the index, since `git add` also stages deletions
+          # --intent-to-add records untracked files so they show up in `git diff
+          # HEAD` compare against HEAD, not the index, since `git add` also
+          # stages deletions
           git add --intent-to-add .
           if git diff HEAD --exit-code --stat; then
             exit 0
           fi
           git diff HEAD || true
-          echo "::error::Generated files are out of date. Run \`mise run render\` (and \`cargo" \
+          echo "::error::Generated files are out of" \
+            "date. Run \`mise run render\` (and \`cargo" \
             "build\` if \`Cargo.lock\` changed) and commit the result."
           exit 1
   schema:
     name: Schema
     needs:
       - paths
-    if: ${{ !cancelled() && !failure() && needs.paths.outputs.schema == 'true' }}
+    if: >-
+      ${{ !cancelled() && !failure() && needs.paths.outputs.schema == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -211,7 +216,8 @@ jobs:
     needs:
       - paths
     if: ${{ !cancelled() && !failure() && needs.paths.outputs.build == 'true' }}
-    # All permissions in the callee workflow are required for the reusable workflow
+    # All permissions in the callee workflow are required for the reusable
+    # workflow
     permissions:
       contents: write  # for release checkout and GitHub release creation
       attestations: write  # for release artifact attestations
@@ -223,7 +229,8 @@ jobs:
     needs:
       - paths
     if: >-
-      ${{ always() && !cancelled() && !failure() && (needs.paths.outputs.docs == 'true' ||
+      ${{ always() && !cancelled() && !failure() && (needs.paths.outputs.docs ==
+      'true' ||
       github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -267,7 +274,8 @@ jobs:
     # Fork PRs receive no Cloudflare credentials and only run validation.
     if: >-
       ${{ !cancelled() && !failure() && github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository && needs.paths.outputs.docs
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.paths.outputs.docs
       == 'true' }}
     environment: preview
     runs-on: ubuntu-26.04
@@ -295,11 +303,14 @@ jobs:
             exit 0
           fi
           [[ -n "${ACCOUNT_ID}" && -n "${API_TOKEN}" ]] || exit 1
-          # Re-run superseded or closed-PR runs must not replace the current Preview.
+          # Re-run superseded or closed-PR runs must not replace the current
+          # Preview.
           pr="$(gh pr view "${PR_NUMBER}" --json state,headRefOid)"
-          if ! jq -e --arg head "${EXPECTED_HEAD}" '.state == "OPEN" and .headRefOid == $head' \
+          if ! jq -e --arg head "${EXPECTED_HEAD}" \
+            '.state == "OPEN" and .headRefOid == $head' \
             <<< "${pr}" > /dev/null; then
-            echo 'The PR is closed or has a newer head; skipped the Preview deployment.' \
+            echo 'The PR is closed or has a newer' \
+              'head; skipped the Preview deployment.' \
               >> "${GITHUB_STEP_SUMMARY}"
             exit 0
           fi
@@ -320,8 +331,8 @@ jobs:
       - name: Build and deploy Preview
         id: preview
         if: ${{ steps.current.outputs.run == 'true' }}
-        # cf previews deploy packages the rendered site with Preview context, which drops
-        # production domains.
+        # cf previews deploy packages the rendered site with Preview context,
+        # which drops production domains.
         uses: risu729/wrangler-deploy-action@v4.2.0
         with:
           mode: worker-preview
@@ -336,11 +347,13 @@ jobs:
           PREVIEW_URL: ${{ steps.preview.outputs.preview-url }}
           DEPLOYMENT_URL: ${{ steps.preview.outputs.deployment-url }}
         run: |-
-          printf 'Preview URL: %s\nDeployment URL: %s\n' "${PREVIEW_URL}" "${DEPLOYMENT_URL}"
-          curl --fail --retry 5 --retry-all-errors --retry-delay 2 --silent --show-error \
+          printf 'Preview URL: %s\nDeployment URL: %s\n' "${PREVIEW_URL}" \
+            "${DEPLOYMENT_URL}"
+          curl --fail --retry 5 --retry-all-errors --retry-delay 2 --silent \
+            --show-error \
             --output /dev/null "${PREVIEW_URL}/"
-          # The stable Preview URL may already serve a newer push; the deployment URL
-          # pins this build.
+          # The stable Preview URL may already serve a newer push; the
+          # deployment URL pins this build.
           curl --fail --retry 5 --retry-all-errors --retry-delay 2 --silent \
             --show-error "${DEPLOYMENT_URL}/" > "${RUNNER_TEMP}/preview.html"
           cmp docs/.vitepress/dist/index.html "${RUNNER_TEMP}/preview.html"
@@ -354,8 +367,10 @@ jobs:
       - schema
       - build
     if: >-
-      ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' ||
-      github.event_name == 'workflow_dispatch') && needs.docs.result == 'success' &&
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name
+      == 'push' ||
+      github.event_name == 'workflow_dispatch') && needs.docs.result ==
+      'success' &&
       needs.lint.result == 'success' && !contains(needs.*.result, 'failure') &&
       !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-26.04
@@ -403,9 +418,12 @@ jobs:
       - paths
       - build
     if: >-
-      ${{ !cancelled() && (github.event_name == 'pull_request' || github.event_name == 'push') && !(
-      (needs.paths.outputs.build == 'true' && needs.build.result == 'success') ||
-      (needs.paths.outputs.build == 'false' && needs.build.result == 'skipped')) }}
+      ${{ !cancelled() && (github.event_name == 'pull_request' ||
+      github.event_name == 'push') && !(
+      (needs.paths.outputs.build == 'true' && needs.build.result == 'success')
+      ||
+      (needs.paths.outputs.build == 'false' && needs.build.result == 'skipped'))
+      }}
     runs-on: ubuntu-26.04
     timeout-minutes: 2
     permissions: {}

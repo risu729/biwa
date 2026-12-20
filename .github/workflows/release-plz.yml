@@ -45,7 +45,8 @@ jobs:
           permission-contents: write  # for updating branches
           permission-pull-requests: write  # for creating PRs
       - name: Prepare release version
-        # Defer the changelog to release-pr so its PR body includes the new entry.
+        # Defer the changelog to release-pr so its PR body includes the new
+        # entry.
         run: release-plz update --no-changelog
         env:
           GIT_TOKEN: ${{ steps.github-app.outputs.token }}
@@ -54,7 +55,8 @@ jobs:
       - name: Validate release artifacts
         run: cargo test --locked --bin biwa cli::usage::tests
       - name: Create release-plz PR
-        # Include the regenerated files in release-plz's own commit on every update.
+        # Include the regenerated files in release-plz's own commit on every
+        # update.
         run: release-plz release-pr --allow-dirty
         env:
           GIT_TOKEN: ${{ steps.github-app.outputs.token }}
