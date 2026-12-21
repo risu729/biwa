@@ -63,7 +63,6 @@ features = [
   "kex-dh",
   "kex-ecdh",
   "kex-mlkem",
-  "kex-mlkem-nistp",
   "key-ecdsa",
   "key-encryption",
   "key-rsa",
