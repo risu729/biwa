@@ -328,7 +328,7 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools."npm:ajv-cli"]]
 version = "5.0.0"
-aube = { path = ".mise/locks/npm-ajv-cli/5.0.0", digest = "sha256:de14666238c2c1fcdcb8c94d67fc7642597b3c2dcbbd3cd155c09f5ec732d209" }
+aube = { path = ".mise/locks/npm-ajv-cli/5.0.0", digest = "sha256:7d22722d8ec96308dd1e63a35aab503a54ef7bd80d114b024f9ec53419fb13a3" }
 backend = "npm:ajv-cli"
 specifiers = ["5.0.0"]
 
