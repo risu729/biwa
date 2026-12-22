@@ -11,9 +11,6 @@ all-features = true
 
 [advisories]
 ignore = [
-  # rsa crate timing sidechannel (Marvin Attack) — no fix available upstream.
-  # Transitive dependency from russh via async-ssh2-tokio.
-  "RUSTSEC-2023-0071",
   # humantime is unmaintained because it wraps chrono; biwa uses it directly. The
   # owner chose to ignore it until development resumes (2026-11-18, #1658).
   "RUSTSEC-2026-0542",
@@ -44,38 +41,12 @@ wildcards = "deny"
 skip = [
   # Transitive parser and SSH/RustCrypto stacks intentionally carry multiple
   # versions until their upstream dependency trees converge.
-  { name = "aead" },
-  { name = "aes" },
-  { name = "aes-gcm" },
-  { name = "block-buffer" },
-  { name = "block-padding" },
-  { name = "cbc" },
-  { name = "chacha20" },
-  { name = "cipher" },
-  { name = "const-oid" },
-  { name = "cpufeatures" },
-  { name = "crypto-common" },
-  { name = "ctr" },
-  { name = "digest" },
-  { name = "generic-array" },
   { name = "getrandom" },
-  { name = "ghash" },
   { name = "hashbrown" },
-  { name = "hmac" },
-  { name = "inout" },
   { name = "json5" },
   { name = "nix" },
-  { name = "pbkdf2" },
-  { name = "pem-rfc7468" },
-  { name = "polyval" },
-  { name = "rand" },
-  { name = "rand_core" },
-  { name = "sha1" },
-  { name = "sha2" },
   { name = "toml" },
   { name = "toml_datetime" },
-  { name = "unicode-width" },
-  { name = "universal-hash" },
   { name = "winnow" },
 ]
 

@@ -52,9 +52,22 @@ zeroize = "=1.9.2"
 # TODO: Restore the inline dependency after Renovate supports TOML 1.1.
 # https://github.com/renovatebot/renovate/discussions/44345
 [dependencies.russh]
-version = "=0.65.1"
+version = "=0.66.2"
 default-features = false
-features = ["flate2", "ring", "rsa"]
+features = [
+  "cipher-aes-cbc",
+  "cipher-aes-ctr",
+  "cipher-aes-gcm",
+  "flate2",
+  "hash-sha1",
+  "kex-dh",
+  "kex-ecdh",
+  "kex-mlkem",
+  "key-ecdsa",
+  "key-encryption",
+  "key-rsa",
+  "ring",
+]
 
 [dev-dependencies]
 ctor = "=1.0.15"
