@@ -29,6 +29,16 @@ Agents do not test against a real UNSW CSE account for now (owner, 2026-11-16
 17:27 UTC: 「unsw cseアカウントでの確認は今やらなくていい」). Tests run against
 the Docker SSH servers in `docker-compose.yml`, in CI and in cloud sessions.
 
+## Held dependency updates
+
+- confique 0.5.0 ([#1686](https://github.com/risu729/biwa/pull/1686)) waits
+  for an upstream fix (owner, 2026-12-23 10:11 UTC: 「upstream の修正を待つ」).
+  The API change is one rename (`Builder::preloaded` to `Builder::layer`), but
+  confique-macro 0.0.15 splits doc comments with `str::lines`, which drops empty
+  `///` lines. The templates that `biwa init` writes then lose the blank `//`
+  line between each field's summary and its details, in all five formats.
+  Update once a confique release keeps empty doc lines.
+
 ## Open questions
 
 Questions for the owner. Each one moves into the owning page or an ADR once the
