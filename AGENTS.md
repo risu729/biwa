@@ -95,6 +95,23 @@ UTC; see
 - Once the owner has started work, finishing one PR does not end it (owner,
   2026-11-16 17:07 UTC): continue with the next issue in that scope.
 
+### Issue Labels
+
+Label each issue when opening it. When you encounter an issue missing a
+type or an applicable area, infer the missing labels from the report and
+discussion and add them without asking. Preserve existing labels. Use only
+labels already available in this repository. Keep pull requests unlabeled.
+
+Choose a primary type from `type: bug`, `type: feature`, `type: refactor`,
+`type: docs`, `type: task` and `type: security`. Use `type: security` for
+security work, including alongside a more specific type such as `type: bug`
+when both apply.
+
+Choose the closest applicable area. Use `area: cli` for command behavior,
+`area: sync` for file transfers, `area: ssh` for connections and remote
+sessions, `area: ci` for builds and releases and `area: dependencies` for
+dependency maintenance.
+
 ### Picking Up An Issue
 
 1. Read the issue and its comments, [docs/README.md](docs/README.md), the

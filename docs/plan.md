@@ -19,6 +19,10 @@ There are no roadmap phases. Work is tracked in
 UTC: 「phaseはなくていいや。issuesでやります」). This page does not keep a
 second list of them.
 
+Follow the [issue label rules](../AGENTS.md#issue-labels) when opening or
+triaging issues. Classify work by type and affected area. Leave priority
+out of the label set (owner decision recorded 2026-12-20 17:37 UTC).
+
 ## Real UNSW CSE account checks
 
 Agents do not test against a real UNSW CSE account for now (owner, 2026-11-16
