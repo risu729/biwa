@@ -124,7 +124,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -160,7 +160,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2.9.3
         with:
@@ -208,7 +208,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Validate schema
         run: mise run schema
   build:
@@ -248,7 +248,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Build docs
         run: mise run docs:build
       - name: Validate production build
@@ -324,7 +324,7 @@ jobs:
         if: ${{ steps.current.outputs.run == 'true' }}
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Render docs
         if: ${{ steps.current.outputs.run == 'true' }}
         run: mise run docs:render
@@ -390,7 +390,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Install locked deployment dependencies
         run: mise deps install bun
       - name: Download validated docs
