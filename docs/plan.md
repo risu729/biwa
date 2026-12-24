@@ -16,8 +16,8 @@ from Renovate.
 
 There are no roadmap phases. Work is tracked in
 [GitHub issues](https://github.com/risu729/biwa/issues) (owner, 2026-11-16 17:27
-UTC: 「phaseはなくていいや。issuesでやります」). This page does not keep a
-second list of them.
+UTC, translated: "No need for phases. We'll use issues."). This page does not
+keep a second list of them.
 
 Follow the [issue label rules](../AGENTS.md#issue-labels) when opening or
 triaging issues. Classify work by type and affected area. Leave priority
@@ -26,13 +26,15 @@ out of the label set (owner decision recorded 2026-12-20 17:37 UTC).
 ## Real UNSW CSE account checks
 
 Agents do not test against a real UNSW CSE account for now (owner, 2026-11-16
-17:27 UTC: 「unsw cseアカウントでの確認は今やらなくていい」). Tests run against
-the Docker SSH servers in `docker-compose.yml`, in CI and in cloud sessions.
+17:27 UTC, translated: "No need to check with a UNSW CSE account right now.").
+Tests run against the Docker SSH servers in `docker-compose.yml`, in CI and in
+cloud sessions.
 
 ## Held dependency updates
 
 - confique 0.5.0 ([#1686](https://github.com/risu729/biwa/pull/1686)) waits
-  for an upstream fix (owner, 2026-12-23 10:11 UTC: 「upstream の修正を待つ」).
+  for an upstream fix (owner, 2026-12-23 10:11 UTC, translated: "Wait for the
+  upstream fix.").
   The API change is one rename (`Builder::preloaded` to `Builder::layer`), but
   confique-macro 0.0.15 splits doc comments with `str::lines`, which drops empty
   `///` lines. The templates that `biwa init` writes then lose the blank `//`
