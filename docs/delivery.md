@@ -61,9 +61,9 @@ them.
   revision, production mode, and Worker name without rebuilding. CI runs these
   with `--no-deps --skip-tools` after tools and dependencies are prepared.
 - The infra project manages the `biwa.takuk.me` hostname.
-  `docs/cloudflare.config.ts` declares no domain or route, and cf leaves
-  undeclared ones as they are. Keep `workersDev: false`: without a declared
-  route or domain, cf enables workers.dev by default.
+  `docs/cloudflare.config.ts` declares no domain or route; with none declared,
+  a deploy does not touch the existing ones. Keep `workersDev: false`: without
+  a declared route or domain, cf enables workers.dev by default.
 - Keep production and Preview output separate; never replace the archived
   production artifact with a Preview.
 - Keep the token at `Individual Workers Editor` scoped only to `biwa-docs`
