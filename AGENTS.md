@@ -71,7 +71,7 @@ UTC; see
 - Do not set a configuration option to the value its tool already uses. Leave it
   unset unless the repository needs a different value. This covers every tool
   configuration here, including `.github/renovate.json`, `mise.toml`, `hk.pkl`,
-  `deny.toml`, `release-plz.toml`, `dist-workspace.toml`, `tombi.toml`,
+  `deny.toml`, `release-plz.toml`, `dist-workspace.toml`,
   `docs/tsconfig.json` and the linter and formatter configurations. Check the
   default in the tool's source at the version in use, not in its documentation.
 - Keep a value equal to the default when it overrides a different value from an
