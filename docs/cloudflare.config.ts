@@ -8,8 +8,8 @@ export default defineConfig({
     name: "biwa-docs",
     observability: { logs: { enabled: true }, traces: { enabled: true } },
     previewUrls: true,
-    // The infra project manages the hostname, so none is declared here. cf
-    // enables workers.dev by default when no route or domain is declared.
+    // The infra project manages the hostname, so none is declared here.
+    // Without a declared route or domain, cf enables workers.dev by default.
     workersDev: false,
   },
 });
