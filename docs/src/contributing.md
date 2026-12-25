@@ -127,18 +127,14 @@ version deployment and named Workers Preview creation.
 
 On 2026-11-11 the owner selected routine production trigger reconciliation.
 Production uses `deploy-triggers: true`: it uploads the validated artifact,
-verifies that exact version at 100%, then synchronizes `biwa.takuk.me`,
-`workersDev: false` and `previewUrls: true`. Preview builds still omit
-production domains. The separate manual hostname workflow has been removed.
+verifies that exact version at 100%, then synchronizes `workersDev: false` and
+`previewUrls: true`. The infra project manages the `biwa.takuk.me` hostname, so
+the Worker configuration declares no domain, route, schedule or binding.
 
-The shared action checks for domain conflicts before publication and immediately
-before synchronization, then verifies the resulting attachment. Authentication
-or verification failures fail the release; a failure after activation does not
-roll back the published version. The checks are not an atomic lock against an
-external writer, so retain the existing production concurrency.
+Authentication or verification failures fail the release; a failure after
+activation does not roll back the published version. Retain the existing
+production concurrency.
 
-Use the existing Worker-scoped credential and verify actual legacy endpoint
-access. Add only demonstrated necessary grants; the public account-wide domain
-API's permission table does not establish that broader script permissions are
-needed. Effective credential and production synchronization verification remain
-separate from offline CI. No new route, schedule or binding is declared.
+Use the existing Worker-scoped credential and add only demonstrated necessary
+grants. Effective credential and production synchronization verification remain
+separate from offline CI.
