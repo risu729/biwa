@@ -60,13 +60,14 @@ them.
   `docs:artifact:restore` requires `EXPECTED_REVISION` and verifies checksums,
   revision, production mode, and Worker name without rebuilding. CI runs these
   with `--no-deps --skip-tools` after tools and dependencies are prepared.
-- Preview builds omit production domains. Keep production and Preview output
-  separate; never replace the archived production artifact with a Preview.
+- The infra project manages the `biwa.takuk.me` hostname.
+  `docs/cloudflare.config.ts` declares no domain or route, and cf leaves
+  undeclared ones as they are. Keep `workersDev: false`: without a declared
+  route or domain, cf enables workers.dev by default.
+- Keep production and Preview output separate; never replace the archived
+  production artifact with a Preview.
 - Keep the token at `Individual Workers Editor` scoped only to `biwa-docs`
   on account `risu`. This covers production version deployment and named
-  Preview creation. Routine production now enables trigger synchronization.
-  Verify the same credential against the actual legacy Custom Domain endpoint;
-  add only demonstrated necessary permissions. Public account-wide domain API
-  permission tables do not establish the legacy endpoint's effective grants.
-  The shared action checks domain conflicts before publication and verifies the
-  resulting attachment. Existing docs domain and URL settings remain unchanged.
+  Preview creation, and the trigger synchronization in routine production,
+  which applies `workersDev` and `previewUrls`. Add only demonstrated necessary
+  permissions.

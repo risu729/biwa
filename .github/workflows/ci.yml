@@ -331,8 +331,7 @@ jobs:
       - name: Build and deploy Preview
         id: preview
         if: ${{ steps.current.outputs.run == 'true' }}
-        # cf previews deploy packages the rendered site with Preview context,
-        # which drops production domains.
+        # cf previews deploy packages the rendered site with Preview context.
         uses: risu729/wrangler-deploy-action@v4.2.0
         with:
           mode: worker-preview
