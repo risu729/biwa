@@ -39,7 +39,10 @@ cloud sessions.
   confique-macro 0.0.15 splits doc comments with `str::lines`, which drops empty
   `///` lines. The templates that `biwa init` writes then lose the blank `//`
   line between each field's summary and its details, in all five formats.
-  Update once a confique release keeps empty doc lines.
+  Reported upstream on 2026-12-25 as
+  [LukasKalbertodt/confique#54](https://github.com/LukasKalbertodt/confique/issues/54),
+  which asks whether the change is intended. Update once a confique release
+  keeps empty doc lines.
 
 ## Open questions
 
