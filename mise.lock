@@ -402,27 +402,27 @@ url = "https://github.com/apple/pkl/releases/download/0.33.2/pkl-macos-aarch64"
 url_api = "https://api.github.com/repos/apple/pkl/releases/assets/897409399"
 
 [[tools.release-plz]]
-version = "0.5.0"
+version = "0.5.1"
 backend = "aqua:release-plz/release-plz"
-specifiers = ["0.5.0"]
+specifiers = ["0.5.1"]
 
 [tools.release-plz."platforms.linux-arm64"]
-checksum = "sha256:57a2aeb6ed5abae6e635bc935a0bf656d82308c628b40feef528ea4864448487"
+checksum = "sha256:9c61e56aa2849a2c93db73dc8625054c1cd7c2bb794ceeec227a3ac5d429df6a"
 checksum_source = "mise-versions"
-url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.0/release-plz-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/826951660"
+url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.1/release-plz-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/947494274"
 
 [tools.release-plz."platforms.linux-x64"]
-checksum = "sha256:bcd43702c5372010c6c172d2149e8252f09822ac07a74bf0808919aa04128003"
+checksum = "sha256:cffb8b9c6dc6626d25403060a65cfa3a8a56bdeaf5845ab54cbba3cc5d7bd65c"
 checksum_source = "mise-versions"
-url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.0/release-plz-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/826951943"
+url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.1/release-plz-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/947497251"
 
 [tools.release-plz."platforms.macos-arm64"]
-checksum = "sha256:3100c8bd6790ca95dec730e9282fb76e73d53fa152754cd172dd8a354413c613"
+checksum = "sha256:135562b1500b6479b6d5e732d4fd57a531c1b3ed8ea32657058a48b6c8d417dc"
 checksum_source = "mise-versions"
-url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.0/release-plz-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/826957658"
+url = "https://github.com/release-plz/release-plz/releases/download/release-plz-v0.5.1/release-plz-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/release-plz/release-plz/releases/assets/947509517"
 
 [[tools.rumdl]]
 version = "0.4.4"
