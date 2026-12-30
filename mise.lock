@@ -356,25 +356,25 @@ url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.100.0/oxli
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/957663232"
 
 [[tools.pitchfork]]
-version = "2.41.0"
+version = "2.42.0"
 backend = "packslip:github.com/jdx/pitchfork"
-specifiers = ["2.41.0"]
+specifiers = ["2.42.0"]
 
 [tools.pitchfork."platforms.linux-arm64"]
-checksum = "sha256:b6e96d206b129fa76611e5259b2c078020025b29e3fcdcf79ca54adb7c4d023f"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.41.0/pitchfork-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:9b99d76bf1a6fc79751602cd8aef139ee2047f2bbb4e56f03879cb166321a590"
+url = "https://github.com/jdx/pitchfork/releases/download/v2.42.0/pitchfork-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
 repository_ids = { repository = "899500793" }
 
 [tools.pitchfork."platforms.linux-x64"]
-checksum = "sha256:f4a2d853c14407989d30c63d53a3118562e08df8bf513cc7bc2185a1117b8573"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.41.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:f635de82d4f6a411b563a048511b0a8c2c654407d465761f6654b58d36acf373"
+url = "https://github.com/jdx/pitchfork/releases/download/v2.42.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
 repository_ids = { repository = "899500793" }
 
 [tools.pitchfork."platforms.macos-arm64"]
-checksum = "sha256:55be7fa6a110a4e5f51a28e2f02f3870bad7ea34cd59c23a37ede4244b6f8674"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.41.0/pitchfork-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:de9de3cfe190a94c2ee7e3c3cf6acede2cf61cfaff0ebe2b509be4e646ff318a"
+url = "https://github.com/jdx/pitchfork/releases/download/v2.42.0/pitchfork-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
 repository_ids = { repository = "899500793" }
 
